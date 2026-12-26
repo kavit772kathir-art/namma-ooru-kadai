@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>நம்ம ஊர் கடை</title>
+<meta name="claude:search" content="A local shop directory for Tiruppur in Tamil and English. Pick a language, try a mock OTP login, then search shops, filter by category, see offers and copy a phone number.">
+<link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#10231e;--mut:#5c6f69;--hero:#0d4a3d;--gold:#e8b64c;--line:#e3ded2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1512;--card:#14231e;--ink:#eef5f2;--mut:#9db1aa;--line:#243a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1512;--card:#14231e;--ink:#eef5f2;--mut:#9db1aa;--line:#243a33;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta Malar",system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:24px 20px;border-bottom:4px solid var(--gold)}
+h1{margin:0;font-size:1.9rem;font-weight:800;line-height:1.25}
+.hero p{margin:6px 0 0;color:#cfe3dc}
+input,button{font:inherit;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:13px}
+input{width:100%;margin-top:14px}
+button{cursor:pointer;font-weight:600}
+.main{width:100%;margin-top:14px;background:var(--gold);border-color:var(--gold);color:#241a00}
+.link{width:100%;margin-top:8px;background:none;border:0;color:var(--mut)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+nav button{padding:6px 16px;white-space:nowrap;border-radius:99px}
+nav [aria-pressed="true"]{background:var(--hero);border-color:var(--gold);color:#fff}
+article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+h2{margin:0;font-size:1.2rem;font-weight:800}
+article p{margin:4px 0;color:var(--mut)}
+.offer{border-left:4px solid var(--gold);padding-left:10px;color:var(--ink);font-weight:600}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;text-align:center}
+.act a{border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--ink);text-decoration:none;font-weight:600}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;text-align:center}
+#msg:empty{display:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="msg" role="status"></div>
+<script>
+const T={
+ta:{n:"நம்ம ஊர் கடை",tag:"உங்க தெரு கடைகள், உங்க கையில்",ph:"10 இலக்க மொபைல் எண்",send:"OTP அனுப்பு",skip:"Login இல்லாம பார்",otp:"4 இலக்க OTP",demo:"டெமோ: உண்மையான SMS வராது. OTP 1234",ok:"உள்ளே போ",bad:"சரியான எண்ணைப் போடுங்க",q:"கடை அல்லது பொருள் தேடுங்க",all:"எல்லாம்",open:"திறந்திருக்கு",closed:"மூடியிருக்கு",copy:"Number copy",done:"Copy ஆச்சு",none:"கடை கிடைக்கல",note:"KATHIR MENS WEAR தவிர மற்றவை கற்பனைக் கடைகள்"},
+en:{n:"Namma Ooru Kadai",tag:"Your street's shops in your hand",ph:"10 digit mobile number",send:"Send OTP",skip:"Browse without login",otp:"4 digit OTP",demo:"Demo: no real SMS. OTP is 1234",ok:"Enter",bad:"Enter a valid number",q:"Search shop or item",all:"All",open:"Open",closed:"Closed",copy:"Copy number",done:"Copied",none:"No shop found",note:"Shops other than KATHIR MENS WEAR are made up"}};
+const S=[
+["KATHIR MENS WEAR",["ஆடை","Clothing"],"T shirt dress துணி",9,22,["3 shirt வாங்கினால் 2 shirt","Buy 3 shirts get 2 shirts"],"7708659089","",1],
+["SMART Bazaar",["சூப்பர் மார்க்கெட்","Supermarket"],"மளிகை grocery",0,0,0,"18008910001","24, Valarmathi Bus Stop, Municipal Office Rd, Noyyal, Tiruppur 641604"],
+["DMart - Bharathi Nagar",["சூப்பர் மார்க்கெட்","Supermarket"],"மளிகை grocery",0,0,0,"04212255541","Bharathi Nagar, Ammapalayam, Avinashi - Tiruppur Rd, Tiruppur 641652"],
+["Kovai Pazhamudir Nilayam",["காய்கறி, பழம்","Fruits & Veg"],"vegetables fruits",0,0,0,"04214337079","Miller Complex, 326, PN Rd, PSS Colony, Tiruppur 641602"],
+["Supreme Mobiles",["மொபைல்","Mobiles"],"phone recharge",0,0,0,"","Harvey Road, Tiruppur"]];
+let L="ta",i=0,cat="",t;
+const $=x=>document.getElementById(x),app=$("app");
+const say=m=>{$("msg").textContent=m;clearTimeout(t);t=setTimeout(()=>$("msg").textContent="",3000)};
+const hero=(a,b)=>`<div class="hero"><h1>${a}</h1><p>${b}</p></div>`;
+function lang(){app.innerHTML=hero("நம்ம ஊர் கடை","மொழியைத் தேர்ந்தெடுங்க / Choose language")+`<button class="main" data-l="ta">தமிழ்</button><button class="main" data-l="en">English</button>`}
+function home(){const x=T[L];app.innerHTML=hero(x.n,x.tag)+`<input id="q" type="search" placeholder="${x.q}"><nav id="c"></nav><div id="list"></div><div class="act" style="grid-template-columns:1fr"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(L=="ta"?"என் கடைய சேர்க்கணும்.\nகடை பேர்:\nவகை:\nPhone:\nமுகவரி:\nநேரம்:\nOffer:":"Please add my shop.\nShop name:\nCategory:\nPhone:\nAddress:\nHours:\nOffer:")}">${L=="ta"?"➕ என் கடைய சேர்":"➕ Add my shop"}</a></div>`;$("q").oninput=list;list()}
+function list(){const x=T[L],q=$("q").value.toLowerCase(),h=new Date().getHours(),C=[...new Set(S.map(s=>s[1][i]))];
+const O=L=="ta"?"ஆஃபர்":"Offers";$("c").innerHTML=[x.all,O,...C].map((c,n)=>{const v=n==0?"":n==1?"*":c;return `<button data-c="${v}" aria-pressed="${v==cat}">${c}</button>`}).join("");
+$("list").innerHTML=S.filter(s=>(!cat||(cat=="*"?s[5]:s[1][i]==cat))&&(s[0]+s[1].join(" ")+s[2]+s[7]).toLowerCase().includes(q)).map(s=>`<article><h2>${s[0]}</h2><p>${s[1][i]}${s[4]?` | ${h>=s[3]&&h<s[4]?x.open:x.closed} | ${s[3]}:00 – ${s[4]}:00`:""}</p>${s[7]?`<p>${s[7]}</p>`:""}${s[5]?`<p class="offer">${s[5][i]}</p>`:""}${s[6]?`<p style="user-select:all">${s[6]}</p>`:""}<div class="act">${s[6]?`<button data-n="${s[6]}">${x.copy}</button>`:""}${s[8]?`<a href="https://wa.me/91${s[6]}" target="_blank" rel="noopener">WhatsApp</a>`:""}${s[7]?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0]+", "+s[7])}" target="_blank" rel="noopener">${L=="ta"?"வழி":"Directions"}</a>`:""}</div></article>`).join("")||`<p>${x.none}</p>`}
+app.onclick=e=>{const d=e.target.dataset,x=T[L];
+if(d.l){L=d.l;i=L=="ta"?0:1;cat="";home()}
+if(d.c!==undefined){cat=d.c;list()}
+if(d.n){try{navigator.clipboard.writeText(d.n).then(()=>say(x.done),()=>say(d.n))}catch(_){say(d.n)}}};
+lang();
+</script>
+</body>
+</html>

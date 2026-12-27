@@ -1,496 +1,155 @@
 <!doctype html>
 <html lang="ta">
-<head>
-<meta charset="utf-8">
-<meta name="google" content="notranslate">
+<head><script>document.documentElement.setAttribute("translate","no")</script>
+<meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>நம்ம ஊர் கடை — திருப்பூர்</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0d4a3d">
+<title>நம்ம ஊர் கடை</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#c8102e">
+<meta name="claude:search" content="A local shop directory for Tiruppur in Tamil and English. Pick a language, try a mock OTP login, then search shops, filter by category, see offers and copy a phone number.">
 <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #f6f3ec;
-  --card: #ffffff;
-  --ink: #10231e;
-  --mut: #5c6f69;
-  --hero: #0d4a3d;
-  --gold: #e8b64c;
-  --line: #e3ded2;
-  --red: #c8102e;
-  --green: #16a34a;
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  --bg: #0b1512;
-  --card: #14231e;
-  --ink: #eef5f2;
-  --mut: #9db1aa;
-  --line: #243a33;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 15px/1.5 "Mukta Malar", system-ui, sans-serif;
-  padding-bottom: calc(85px + env(safe-area-inset-bottom, 0px));
-}
-main { max-width: 480px; margin: auto; padding: 14px; }
-
-/* Header */
-.hero {
-  background: linear-gradient(135deg, var(--hero), #08332a);
-  color: #fff;
-  border-radius: 22px;
-  padding: 18px 18px 16px;
-  border-bottom: 4px solid var(--gold);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-}
-.hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-h1 { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
-.hero p { margin: 4px 0 0; color: #cfe3dc; font-size: 0.9rem; }
-.top-btns { display: flex; gap: 6px; }
-.icon-btn {
-  background: rgba(255,255,255,0.14);
-  border: 1px solid rgba(255,255,255,0.2);
-  color: #fff;
-  border-radius: 12px;
-  padding: 8px 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* Search Bar */
-.search-wrap { display: flex; gap: 8px; margin-top: 14px; }
-.search-wrap input {
-  flex: 1;
-  font: inherit;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  padding: 12px 14px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-}
-.mic-btn {
-  background: var(--hero);
-  color: #fff;
-  border: none;
-  border-radius: 14px;
-  width: 48px;
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-
-/* Offer Banner */
-.banner {
-  margin-top: 14px;
-  background: linear-gradient(135deg, #c8102e, #8f0b20);
-  color: #fff;
-  border-radius: 16px;
-  padding: 14px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-.banner small { background: var(--gold); color: #241a00; padding: 2px 8px; border-radius: 99px; font-weight: 800; font-size: 0.72rem; }
-.banner h3 { margin: 4px 0 2px; font-size: 1.05rem; }
-.banner p { margin: 0; font-size: 0.88rem; opacity: 0.92; }
-
-/* Filters */
-.filters { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
-.filters::-webkit-scrollbar { display: none; }
-.chip {
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  white-space: nowrap;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  cursor: pointer;
-}
-.chip[aria-pressed="true"] {
-  background: var(--hero);
-  border-color: var(--gold);
-  color: #fff;
-}
-.area-select {
-  width: 100%;
-  margin-top: 8px;
-  font: inherit;
-  font-size: 0.9rem;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-}
-.meta-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 10px 2px 4px;
-  font-size: 0.88rem;
-  color: var(--mut);
-  font-weight: 600;
-}
-
-/* Shop Card */
-article {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 14px;
-  margin-top: 12px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-}
-.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
-.fav-btn {
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 4px 10px;
-  font-size: 1rem;
-  cursor: pointer;
-  color: var(--ink);
-}
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.badge {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--mut);
-}
-.badge.open { background: rgba(22,163,74,0.12); color: var(--green); }
-.badge.closed { background: rgba(200,16,46,0.12); color: var(--red); }
-.addr { margin: 6px 0 0; font-size: 0.88rem; color: var(--mut); }
-.offer-box {
-  margin-top: 8px;
-  border-left: 4px solid var(--gold);
-  background: rgba(232,182,76,0.12);
-  padding: 6px 10px;
-  border-radius: 0 10px 10px 0;
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-.act { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
-.act a, .act button {
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  border-radius: 12px;
-  padding: 10px;
-  color: var(--ink);
-  text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-}
-.act .wa { background: #16a34a; color: #fff; border-color: #16a34a; }
-.act .call { background: var(--hero); color: #fff; border-color: var(--hero); }
-
-/* Bottom Nav */
-.bottom-nav {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  background: var(--card);
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
-  z-index: 100;
-}
-.bottom-nav button {
-  background: none;
-  border: none;
-  color: var(--mut);
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  cursor: pointer;
-}
-.bottom-nav button.active { color: var(--hero); font-weight: 800; }
-:root[data-theme="dark"] .bottom-nav button.active { color: var(--gold); }
-.bottom-nav span { font-size: 1.25rem; }
-
-/* Toast */
-#msg {
-  position: fixed;
-  left: 16px; right: 16px; bottom: 78px;
-  padding: 12px;
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 14px;
-  text-align: center;
-  font-weight: 600;
-  z-index: 200;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-}
-#msg:empty { display: none; }
+:root{--bg:#f6f3ec;--card:#fff;--ink:#10231e;--mut:#5c6f69;--hero:#0d4a3d;--gold:#e8b64c;--line:#e3ded2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1512;--card:#14231e;--ink:#eef5f2;--mut:#9db1aa;--line:#243a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1512;--card:#14231e;--ink:#eef5f2;--mut:#9db1aa;--line:#243a33;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta Malar",system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:24px 20px;border-bottom:4px solid var(--gold)}
+h1{margin:0;font-size:1.9rem;font-weight:800;line-height:1.25}
+.hero p{margin:6px 0 0;color:#cfe3dc}
+input,button{font:inherit;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:13px}
+input{width:100%;margin-top:14px}
+button{cursor:pointer;font-weight:600}
+.main{width:100%;margin-top:14px;background:var(--gold);border-color:var(--gold);color:#241a00}
+.link{width:100%;margin-top:8px;background:none;border:0;color:var(--mut)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+nav button{padding:6px 16px;white-space:nowrap;border-radius:99px}
+nav [aria-pressed="true"]{background:var(--hero);border-color:var(--gold);color:#fff}
+article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+h2{margin:0;font-size:1.2rem;font-weight:800}
+article p{margin:4px 0;color:var(--mut)}
+.offer{border-left:4px solid var(--gold);padding-left:10px;color:var(--ink);font-weight:600}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;text-align:center}
+.act a{border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--ink);text-decoration:none;font-weight:600}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;text-align:center}
+#msg:empty{display:none}
 </style>
 </head>
 <body>
-
 <main id="app"></main>
 <div id="msg" role="status"></div>
-
-<nav class="bottom-nav" id="bnav">
-  <button data-tab="home" class="active"><span>🏠</span>முகப்பு</button>
-  <button data-tab="offers"><span>🔥</span>ஆஃபர்</button>
-  <button data-tab="fav"><span>⭐</span>பிடித்தவை</button>
-  <button data-tab="add"><span>➕</span>கடை சேர்</button>
-</nav>
-
 <script>
-const APP_URL = "https://kavit772kathir-art.github.io/namma-ooru-kadai/";
-
-const T = {
-  ta: {
-    n: "நம்ம ஊர் கடை", tag: "திருப்பூர் கடைகள், உங்க கையில்",
-    q: "கடை, பொருள் அல்லது ஏரியா தேடுங்க...", all: "எல்லாம்",
-    open: "திறந்திருக்கு", closed: "மூடியிருக்கு",
-    copy: "📋 Copy", call: "📞 அழை", wa: "💬 WhatsApp", dir: "📍 வழி", share: "↗ Share",
-    done: "Number copy ஆச்சு!", none: "இந்தத் தேடலுக்கு கடை கிடைக்கல.",
-    allArea: "📍 எல்லா ஏரியாவும் (திருப்பூர்)", count: "கடைகள்",
-    nav: ["முகப்பு", "ஆஃபர்", "பிடித்தவை", "கடை சேர்"],
-    voiceErr: "உங்க பிரவுசர்ல வாய்ஸ் சர்ச் சப்போர்ட் இல்ல",
-    listening: "பேசுங்க... கேட்குது 🎙️"
-  },
-  en: {
-    n: "Namma Ooru Kadai", tag: "Tiruppur shops in your hand",
-    q: "Search shop, item or area...", all: "All",
-    open: "Open Now", closed: "Closed",
-    copy: "📋 Copy", call: "📞 Call", wa: "💬 WhatsApp", dir: "📍 Map", share: "↗ Share",
-    done: "Number copied!", none: "No shops found for this search.",
-    allArea: "📍 All Areas (Tiruppur)", count: "shops",
-    nav: ["Home", "Offers", "Saved", "Add Shop"],
-    voiceErr: "Voice search not supported in this browser",
-    listening: "Listening... speak now 🎙️"
-  }
-};
-
-const S = [
-  ["KATHIR MENS WEAR", ["ஆடை", "Clothing"], "T shirt dress துணி shirt mens", 9, 22, ["3 shirt வாங்கினால் 2 shirt இலவசம் 🔥", "Buy 3 shirts get 2 shirts FREE 🔥"], "7708659089", "Tiruppur", 1, "Other"],
-  ["SMART Bazaar", ["சூப்பர் மார்க்கெட்", "Supermarket"], "மளிகை grocery", 0, 0, 0, "18008910001", "24, Valarmathi Bus Stop, Municipal Office Rd, Noyyal, Tiruppur 641604", 0, "Noyyal"],
-  ["DMart - Bharathi Nagar", ["சூப்பர் மார்க்கெட்", "Supermarket"], "மளிகை grocery", 0, 0, 0, "04212255541", "Bharathi Nagar, Ammapalayam, Avinashi - Tiruppur Rd, Tiruppur 641652", 0, "Avinashi Rd"],
-  ["Kovai Pazhamudir Nilayam", ["காய்கறி, பழம்", "Fruits & Veg"], "vegetables fruits", 0, 0, 0, "04214337079", "Miller Complex, 326, PN Rd, PSS Colony, Tiruppur 641602", 0, "PN Rd"],
-  ["Bawa Medical Mart", ["மருந்து", "Medical"], "medical மருந்து tablet", 0, 0, 0, "9944134488", "139 SH 172, Noyyal, Tiruppur 641604", 0, "Noyyal"],
-  ["Subham Super Mart", ["மளிகை", "Grocery"], "grocery மளிகை", 0, 0, 0, "9994616785", "Uthukuli Road, Vavipalayam, Tiruppur 641666", 0, "Uthukuli Rd"],
-  ["Sruthi Maligai", ["மளிகை", "Grocery"], "grocery மளிகை", 0, 0, 0, "9894015526", "SottaMedu, Vallipuram, Tiruppur 638103", 0, "Other"],
-  ["Sangeetha Mobiles", ["மொபைல்", "Mobiles"], "mobile phone", 0, 0, 0, "08041017527", "No.94A, Kumaran Road, Tiruppur 641601", 0, "Kumaran Rd"],
-  ["Reliance Digital", ["எலக்ட்ரானிக்ஸ்", "Electronics"], "electronics TV fridge", 0, 0, 0, "08071889737", "No.346 & 347, Kumaran Road, Tiruppur 641601", 0, "Kumaran Rd"],
-  ["Poorvika Mobiles", ["மொபைல்", "Mobiles"], "mobile phone", 0, 0, 0, "8754555855", "No.141 & 143, Dharapuram Main Road, Opp. Usha Theatre, Tiruppur 641604", 0, "Dharapuram Rd"],
-  ["Sathya Agencies", ["எலக்ட்ரானிக்ஸ்", "Electronics"], "electronics TV fridge", 0, 0, 0, "7708068985", "No.343, Kamaraj Road, Palladam Main Road, Tiruppur 641604", 0, "Palladam Rd"],
-  ["Anantha Departmental Stores", ["டிபார்ட்மெண்ட் ஸ்டோர்", "Department Store"], "department store", 0, 0, 0, "8524977777", "No.2/653-B, SR Nagar, Mangalam Road, Opp. Kumaran College, Tiruppur 641687", 0, "Mangalam Rd"],
-  ["Croma", ["எலக்ட்ரானிக்ஸ்", "Electronics"], "electronics TV fridge", 0, 0, 0, "9035654636", "No.617, Avinashi Road, Gandhinagar, Velampalayam, Tiruppur 641603", 0, "Avinashi Rd"],
-  ["TCM - The Chennai Mobiles", ["மொபைல்", "Mobiles"], "mobile phone", 0, 0, 0, "9944011911", "No.49, Tiruppur 641604", 0, "Other"],
-  ["NAB Garments", ["ஆடை", "Clothing"], "garments dress துணி", 0, 0, 0, "7449274432", "55, Mullai Nagar, Karumarapalayam, Tiruppur 641607", 0, "Other"],
-  ["Supreme Mobiles", ["மொபைல்", "Mobiles"], "phone recharge", 0, 0, 0, "", "Harvey Road, Tiruppur", 0, "Other"]
-];
-
-let L = localStorage.getItem("lang") || "ta";
-let theme = localStorage.getItem("appTheme") || "light";
-let favs = JSON.parse(localStorage.getItem("fav") || "[]");
-let tab = "home", cat = "", area = "", qText = "";
-let toastTimer;
-
-const $ = id => document.getElementById(id);
-const app = $("app");
-
-function applyTheme(t) {
-  document.documentElement.setAttribute("data-theme", t);
-  localStorage.setItem("appTheme", t);
-}
-applyTheme(theme);
-
-function say(m) {
-  $("msg").textContent = m;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $("msg").textContent = "", 2600);
-}
-
-function updateBottomNav() {
-  const x = T[L];
-  const btns = $("bnav").querySelectorAll("button");
-  const icons = ["🏠", "🔥", "⭐", "➕"];
-  btns.forEach((b, idx) => {
-    b.innerHTML = `<span>${icons[idx]}</span>${x.nav[idx]}`;
-    b.classList.toggle("active", b.dataset.tab === tab);
-  });
-}
-
-function render() {
-  const x = T[L], i = L === "ta" ? 0 : 1;
-  updateBottomNav();
-
-  if (tab === "add") {
-    const waText = encodeURIComponent(L === "ta"
-      ? "என் கடையை நம்ம ஊர் கடை ஆப்-ல சேர்க்கணும்.\nகடை பேர்:\nவகை:\nPhone:\nமுகவரி:\nநேரம்:\nOffer:"
-      : "Please add my shop to Namma Ooru Kadai.\nShop name:\nCategory:\nPhone:\nAddress:\nHours:\nOffer:");
-    app.innerHTML = `
-      <div class="hero"><h1>${x.nav[3]}</h1><p>${x.tag}</p></div>
-      <article>
-        <h2>${L === "ta" ? "உங்க கடையை இலவசமா சேருங்க!" : "Add your shop for FREE!"}</h2>
-        <p class="addr">${L === "ta" ? "கீழே உள்ள பட்டனை அழுத்தி உங்க கடை விவரத்தை WhatsApp-ல அனுப்புங்க. உடனே ஆப்-ல சேர்த்துடுவோம்." : "Tap the button below to send your shop details on WhatsApp. We'll list it right away."}</p>
-        <div class="act" style="grid-template-columns:1fr">
-          <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${waText}">💬 ${L === "ta" ? "WhatsApp-ல விவரம் அனுப்பு" : "Send Details on WhatsApp"}</a>
-        </div>
-      </article>
-      <p style="text-align:center;margin-top:20px"><a href="privacy.html" style="color:var(--mut)">Privacy Policy</a></p>
-    `;
-    return;
-  }
-
-  const cats = [...new Set(S.map(s => s[1][i]))];
-  const areas = [...new Set(S.map(s => s[9]))].sort();
-
-  app.innerHTML = `
-    <div class="hero">
-      <div class="hero-top">
-        <div>
-          <h1>${x.n}</h1>
-          <p>${x.tag}</p>
-        </div>
-        <div class="top-btns">
-          <button class="icon-btn" id="langBtn">${L === "ta" ? "EN" : "தமிழ்"}</button>
-          <button class="icon-btn" id="themeBtn">${theme === "dark" ? "☀️" : "🌙"}</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="search-wrap">
-      <input id="q" type="search" value="${qText}" placeholder="${x.q}">
-      <button class="mic-btn" id="micBtn" title="Voice Search">🎙️</button>
-    </div>
-
-    ${tab === "home" ? `
-      <div class="banner" id="topOffer">
-        <div>
-          <small>${L === "ta" ? "இன்றைய சிறப்பு ஆஃபர்" : "TODAY'S HOT OFFER"}</small>
-          <h3>KATHIR MENS WEAR</h3>
-          <p>${L === "ta" ? "3 shirt வாங்கினால் 2 shirt இலவசம்!" : "Buy 3 shirts get 2 shirts FREE!"}</p>
-        </div>
-        <span style="font-size:1.4rem">👉</span>
-      </div>
-      <div class="filters" id="catBar">
-        <button class="chip" data-c="" aria-pressed="${cat === ""}">${x.all}</button>
-        ${cats.map(c => `<button class="chip" data-c="${c}" aria-pressed="${cat === c}">${c}</button>`).join("")}
-      </div>
-      <select class="area-select" id="areaSel">
-        <option value="">${x.allArea}</option>
-        ${areas.map(a => `<option value="${a}" ${area === a ? "selected" : ""}>${a}</option>`).join("")}
-      </select>
-    ` : ""}
-
-    <div class="meta-row"><span id="cnt"></span></div>
-    <div id="list"></div>
-  `;
-
-  $("langBtn").onclick = () => { L = L === "ta" ? "en" : "ta"; localStorage.setItem("lang", L); cat = ""; render(); };
-  $("themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(theme); render(); };
-  $("q").oninput = e => { qText = e.target.value; renderList(); };
-  if ($("topOffer")) $("topOffer").onclick = () => { tab = "offers"; render(); };
-  if ($("areaSel")) $("areaSel").onchange = e => { area = e.target.value; renderList(); };
-
-  $("micBtn").onclick = () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return say(x.voiceErr);
-    const rec = new SR();
-    rec.lang = L === "ta" ? "ta-IN" : "en-IN";
-    say(x.listening);
-    rec.onresult = ev => {
-      qText = ev.results[0][0].transcript;
-      $("q").value = qText;
-      renderList();
-    };
-    rec.start();
-  };
-
-  renderList();
-}
-
-function renderList() {
-  const x = T[L], i = L === "ta" ? 0 : 1, q = qText.toLowerCase(), h = new Date().getHours();
-  const filtered = S.filter(s => {
-    if (tab === "offers" && !s[5]) return false;
-    if (tab === "fav" && !favs.includes(s[0])) return false;
-    if (tab === "home" && cat && s[1][i] !== cat) return false;
-    if (tab === "home" && area && s[9] !== area) return false;
-    return (s[0] + s[1].join(" ") + s[2] + s[7] + s[9]).toLowerCase().includes(q);
-  });
-
-  $("cnt").textContent = `🏪 ${filtered.length} ${x.count}`;
-
-  $("list").innerHTML = filtered.map(s => {
-    const isFav = favs.includes(s[0]);
-    const isOpen = s[4] ? (h >= s[3] && h < s[4]) : null;
-    const shareTxt = encodeURIComponent(`${s[0]}\n${s[6] ? "📞 " + s[6] + "\n" : ""}${s[7] ? "📍 " + s[7] + "\n" : ""}${APP_URL}`);
-    return `
-      <article>
-        <div class="card-head">
-          <h2>${s[0]}</h2>
-          <button class="fav-btn" data-fav="${s[0]}">${isFav ? "⭐" : "☆"}</button>
-        </div>
-        <div class="badges">
-          <span class="badge">${s[1][i]}</span>
-          ${s[9] ? `<span class="badge">📍 ${s[9]}</span>` : ""}
-          ${s[4] ? `<span class="badge ${isOpen ? "open" : "closed"}">${isOpen ? x.open : x.closed} (${s[3]}–${s[4]})</span>` : ""}
-        </div>
-        ${s[7] ? `<p class="addr">${s[7]}</p>` : ""}
-        ${s[5] ? `<div class="offer-box">${s[5][i]}</div>` : ""}
-        <div class="act">
-          ${s[6] ? `<a class="call" href="tel:${s[8] ? "+91" : ""}${s[6]}">${x.call}</a>` : ""}
-          ${s[8] ? `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/91${s[6]}">${x.wa}</a>` : ""}
-          ${s[6] ? `<button data-n="${s[6]}">${x.copy}</button>` : ""}
-          ${s[7] ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ", " + s[7])}">${x.dir}</a>` : ""}
-          <a target="_blank" rel="noopener" href="https://wa.me/?text=${shareTxt}" style="grid-column:span 2">${x.share}</a>
-        </div>
-      </article>
-    `;
-  }).join("") || `<p style="text-align:center;color:var(--mut);margin-top:30px">${x.none}</p>`;
-}
-
-app.addEventListener("click", e => {
-  const t = e.target;
-  if (t.dataset.c !== undefined) { cat = t.dataset.c; render(); }
-  if (t.dataset.n) {
-    navigator.clipboard.writeText(t.dataset.n).then(() => say(T[L].done)).catch(() => say(t.dataset.n));
-  }
-  if (t.dataset.fav) {
-    const name = t.dataset.fav;
-    favs = favs.includes(name) ? favs.filter(f => f !== name) : [...favs, name];
-    localStorage.setItem("fav", JSON.stringify(favs));
-    renderList();
-  }
-});
-
-$("bnav").addEventListener("click", e => {
-  const btn = e.target.closest("button");
-  if (!btn) return;
-  tab = btn.dataset.tab;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  render();
-});
-
-render();
+const T={
+ta:{n:"நம்ம ஊர் கடை",tag:"உங்க தெரு கடைகள், உங்க கையில்",ph:"10 இலக்க மொபைல் எண்",send:"OTP அனுப்பு",skip:"Login இல்லாம பார்",otp:"4 இலக்க OTP",demo:"டெமோ: உண்மையான SMS வராது. OTP 1234",ok:"உள்ளே போ",bad:"சரியான எண்ணைப் போடுங்க",q:"கடை அல்லது பொருள் தேடுங்க",all:"எல்லாம்",open:"திறந்திருக்கு",closed:"மூடியிருக்கு",copy:"Number copy",done:"Copy ஆச்சு",none:"கடை கிடைக்கல",note:"KATHIR MENS WEAR தவிர மற்றவை கற்பனைக் கடைகள்"},
+en:{n:"Namma Ooru Kadai",tag:"Your street's shops in your hand",ph:"10 digit mobile number",send:"Send OTP",skip:"Browse without login",otp:"4 digit OTP",demo:"Demo: no real SMS. OTP is 1234",ok:"Enter",bad:"Enter a valid number",q:"Search shop or item",all:"All",open:"Open",closed:"Closed",copy:"Copy number",done:"Copied",none:"No shop found",note:"Shops other than KATHIR MENS WEAR are made up"}};
+const S=[
+["KATHIR MENS WEAR",["ஆடை","Clothing"],"T shirt dress துணி",9,22,["3 shirt வாங்கினால் 2 shirt","Buy 3 shirts get 2 shirts"],"7708659089","",1],
+["SMART Bazaar",["சூப்பர் மார்க்கெட்","Supermarket"],"மளிகை grocery",0,0,0,"18008910001","24, Valarmathi Bus Stop, Municipal Office Rd, Noyyal, Tiruppur 641604"],
+["DMart - Bharathi Nagar",["சூப்பர் மார்க்கெட்","Supermarket"],"மளிகை grocery",0,0,0,"04212255541","Bharathi Nagar, Ammapalayam, Avinashi - Tiruppur Rd, Tiruppur 641652"],
+["Kovai Pazhamudir Nilayam",["காய்கறி, பழம்","Fruits & Veg"],"vegetables fruits",0,0,0,"04214337079","Miller Complex, 326, PN Rd, PSS Colony, Tiruppur 641602"],
+["Bawa Medical Mart",["மருந்து","Medical"],"medical மருந்து",0,0,0,"9944134488","139 SH 172, Noyyal, Tiruppur 641604"],
+["Subham Super Mart",["மளிகை","Grocery"],"grocery மளிகை",0,0,0,"9994616785","Uthukuli Road, Vavipalayam, Tiruppur 641666"],
+["Sruthi Maligai",["மளிகை","Grocery"],"grocery மளிகை",0,0,0,"9894015526","SottaMedu, Vallipuram, Tiruppur 638103"],
+["Sangeetha Mobiles",["மொபைல்","Mobiles"],"mobile phone",0,0,0,"08041017527","No.94A, Kumaran Road, Tiruppur 641601"],
+["Reliance Digital",["எலக்ட்ரானிக்ஸ்","Electronics"],"electronics TV fridge",0,0,0,"08071889737","No.346 & 347, Kumaran Road, Tiruppur 641601"],
+["Poorvika Mobiles",["மொபைல்","Mobiles"],"mobile phone",0,0,0,"8754555855","No.141 & 143, Dharapuram Main Road, Opp. Usha Theatre, Tiruppur 641604"],
+["Sathya Agencies",["எலக்ட்ரானிக்ஸ்","Electronics"],"electronics TV fridge",0,0,0,"7708068985","No.343, Kamaraj Road, Palladam Main Road, Tiruppur 641604"],
+["Anantha Departmental Stores",["டிபார்ட்மெண்ட் ஸ்டோர்","Department Store"],"department store",0,0,0,"8524977777","No.2/653-B, SR Nagar, Mangalam Road, Opp. Kumaran College, Tiruppur 641687"],
+["Croma",["எலக்ட்ரானிக்ஸ்","Electronics"],"electronics TV fridge",0,0,0,"9035654636","No.617, Avinashi Road, Gandhinagar, Velampalayam, Tiruppur 641603"],
+["TCM - The Chennai Mobiles",["மொபைல்","Mobiles"],"mobile phone",0,0,0,"9944011911","No.49, Tiruppur 641604"],
+["NAB Garments",["ஆடை","Clothing"],"garments dress துணி",0,0,0,"7449274432","55, Mullai Nagar, Karumarapalayam, Tiruppur 641607",0,"9943094943"],
+["Supreme Mobiles",["மொபைல்","Mobiles"],"phone recharge",0,0,0,"","Harvey Road, Tiruppur"]];
+let L="ta",i=0,cat="",t;
+const $=x=>document.getElementById(x),app=$("app");
+const say=m=>{$("msg").textContent=m;clearTimeout(t);t=setTimeout(()=>$("msg").textContent="",3000)};
+const hero=(a,b)=>`<div class="hero"><h1>${a}</h1><p>${b}</p></div>`;
+function lang(){app.innerHTML=hero("நம்ம ஊர் கடை","மொழியைத் தேர்ந்தெடுங்க / Choose language")+`<button class="main" data-l="ta">தமிழ்</button><button class="main" data-l="en">English</button>`}
+function home(){const x=T[L];app.innerHTML=hero(x.n,x.tag)+`<input id="q" type="search" placeholder="${x.q}"><nav id="c"></nav><div id="list"></div><p style="text-align:center"><a href="privacy.html" style="color:var(--mut)">Privacy Policy</a></p><div class="act" style="grid-template-columns:1fr"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(L=="ta"?"என் கடைய சேர்க்கணும்.\nகடை பேர்:\nவகை:\nPhone:\nமுகவரி:\nநேரம்:\nOffer:":"Please add my shop.\nShop name:\nCategory:\nPhone:\nAddress:\nHours:\nOffer:")}">${L=="ta"?"➕ என் கடைய சேர்":"➕ Add my shop"}</a></div>`;$("q").oninput=list;list()}
+function list(){const x=T[L],q=$("q").value.toLowerCase(),h=new Date().getHours(),C=[...new Set(S.map(s=>s[1][i]))];
+const O=L=="ta"?"ஆஃபர்":"Offers";$("c").innerHTML=[x.all,O,...C].map((c,n)=>{const v=n==0?"":n==1?"*":c;return `<button data-c="${v}" aria-pressed="${v==cat}">${c}</button>`}).join("");
+$("list").innerHTML=S.filter(s=>(!cat||(cat=="*"?s[5]:s[1][i]==cat))&&(s[0]+s[1].join(" ")+s[2]+s[7]).toLowerCase().includes(q)).map(s=>`<article><h2>${s[0]}</h2><p>${s[1][i]}${s[4]?` | ${h>=s[3]&&h<s[4]?x.open:x.closed} | ${s[3]}:00 – ${s[4]}:00`:""}</p>${s[7]?`<p>${s[7]}</p>`:""}${s[5]?`<p class="offer">${s[5][i]}</p>`:""}${s[6]?`<p style="user-select:all">${s[6]}</p>`:""}${s[9]?`<p><a href="tel:${s[9]}" style="color:inherit">${s[9]}</a></p>`:""}<div class="act">${s[6]?`<a href="tel:${s[8]?"+91":""}${s[6]}">${L=="ta"?"அழை":"Call"}</a>`:""}${s[6]?`<button data-n="${s[6]}">${x.copy}</button>`:""}${s[8]?`<a href="https://wa.me/91${s[6]}" target="_blank" rel="noopener">WhatsApp</a>`:""}${s[7]?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0]+", "+s[7])}" target="_blank" rel="noopener">${L=="ta"?"வழி":"Directions"}</a>`:""}</div></article>`).join("")||`<p>${x.none}</p>`}
+app.onclick=e=>{const d=e.target.dataset,x=T[L];
+if(d.l){L=d.l;i=L=="ta"?0:1;cat="";home()}
+if(d.c!==undefined){cat=d.c;list()}
+if(d.n){try{navigator.clipboard.writeText(d.n).then(()=>say(x.done),()=>say(d.n))}catch(_){say(d.n)}}};
+lang();
 </script>
 </body>
 </html>
+<script>addEventListener("load",function(){var a=document.createElement("a");a.textContent="📤 Share";a.href="https://wa.me/?text="+encodeURIComponent("நம்ம ஊர் கடை app பாருங்க 👉 https://kavit772kathir-art.github.io/namma-ooru-kadai/");a.target="_blank";a.style.cssText="position:fixed;right:16px;bottom:16px;background:#c8102e;color:#fff;padding:12px 18px;border-radius:99px;text-decoration:none;font-weight:bold";document.body.appendChild(a)})</script><script>(function(){var F=[];try{F=JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){}function d(){var l=document.getElementById("list");if(!l)return;l.style.display="flex";l.style.flexDirection="column";l.querySelectorAll("article").forEach(function(c){if(c.querySelector(".fv"))return;var n=c.querySelector("h2").textContent,b=document.createElement("button");b.className="fv";b.style.cssText="margin-top:6px;padding:6px 14px";function p(){var on=F.indexOf(n)>-1;b.textContent=on?"⭐ Favourite":"☆ Favourite";c.style.order=on?-1:0}b.onclick=function(){var k=F.indexOf(n);k>-1?F.splice(k,1):F.push(n);try{localStorage.setItem("fav",JSON.stringify(F))}catch(e){}p()};p();c.querySelector("h2").after(b)})}new MutationObserver(d).observe(document.getElementById("app"),{childList:true,subtree:true});d()})()</script>
+<style>html,body{overscroll-behavior-y:contain}</style><script>(function(){try{var v=localStorage.getItem("lang");document.getElementById("app").addEventListener("click",function(e){var l=e.target.dataset.l;if(l)localStorage.setItem("lang",l)});if(v){var b=document.querySelector('[data-l="'+v+'"]');if(b)b.click()}}catch(e){}})()</script> 
+(<script>(function(){var app=document.getElementById("app"),url="https://kavit772kathir-art.github.io/namma-ooru-kadai/";function mk(t,css,fn){var b=document.createElement("button");b.textContent=t;b.style.cssText=css;b.onclick=fn;return b}document.body.style.paddingBottom="140px";if(![].some.call(document.querySelectorAll("button"),function(b){return b.textContent.indexOf("🌐")>-1}))document.body.appendChild(mk("🌐 தமிழ் / English","position:fixed;left:16px;bottom:16px;border-radius:99px;padding:10px 16px",function(){try{localStorage.removeItem("lang")}catch(e){}location.reload()}));document.body.appendChild(mk("⬆","position:fixed;right:16px;bottom:80px;border-radius:99px;padding:8px 16px",function(){scrollTo({top:0,behavior:"smooth"})}));function d(){var l=document.getElementById("list");if(!l)return;var cards=l.querySelectorAll("article"),n=document.getElementById("cnt");if(!n){n=document.createElement("p");n.id="cnt";l.before(n)}var t="🏪 "+cards.length;if(n.textContent!==t)n.textContent=t;cards.forEach(function(c){if(c.querySelector(".sh"))return;var h=c.querySelector("h2").textContent,p=c.querySelector("[style*=user-select]"),b=mk("↗ Share","margin-top:8px;width:100%;padding:8px",function(){window.open("https://wa.me/?text="+encodeURIComponent(h+(p?"\n📞 "+p.textContent:"")+"\n"+url),"_blank")});b.className="sh";c.appendChild(b)})}new MutationObserver(d).observe(app,{childList:true,subtree:true});d()})()</script>
+
+<style>
+/* DARK MODE */
+body.dark-mode {
+  background: #121212 !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .hero,
+body.dark-mode article {
+  background: #1e1e1e !important;
+  color: #ffffff !important;
+  border-color: #444 !important;
+}
+
+body.dark-mode input,
+body.dark-mode button,
+body.dark-mode nav button {
+  background: #292929;
+  color: #ffffff;
+  border-color: #555;
+}
+
+body.dark-mode p,
+body.dark-mode h1,
+body.dark-mode h2 {
+  color: #ffffff;
+}
+
+body.dark-mode a {
+  color: #80cbc4 !important;
+}
+
+/* THEME BUTTON */
+#themeToggle {
+  position: fixed;
+  right: 16px;
+  bottom: 75px;
+  z-index: 99999;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 18px;
+  background: #222;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 3px 12px #0005;
+}
+</style>
+
+<button id="themeToggle">🌙 Dark Mode</button>
+
+<script>
+(function(){
+  const btn = document.getElementById("themeToggle");
+
+  function applyTheme(theme) {
+    document.body.classList.toggle(
+      "dark-mode", theme === "dark"
+    );
+
+    btn.textContent =
+      theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+  }
+
+  let saved = localStorage.getItem("appTheme") || "light";
+  applyTheme(saved);
+
+  btn.addEventListener("click", function(){
+    saved = saved === "light" ? "dark" : "light";
+    localStorage.setItem("appTheme", saved);
+    applyTheme(saved);
+  });
+})();
+</script>

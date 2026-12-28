@@ -1,913 +1,159 @@
-<!doctype html>
-<html lang="ta">
-<head>
-<meta charset="utf-8">
-<meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1713">
-<meta name="description" content="Tiruppur local shop directory in Tamil and English. Find shops, offers and contact details.">
-<title>நம்ம ஊர் கடை | Namma Ooru Kadai</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#07130f;--surface:#0e211a;--surface-2:#132a21;--ink:#f1f7f3;
-  --muted:#a2b8ad;--line:#244238;--green:#0d4a3d;--green-2:#17634f;
-  --gold:#e8b64c;--gold-ink:#241a00;--danger:#e58b83;
-  --shadow:0 16px 42px rgba(0,0,0,.22);color-scheme:dark;
+<!doctype html>  <html lang="ta">  
+<head>  
+<meta charset="utf-8">  
+<meta name="google" content="notranslate">  
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  
+<meta name="theme-color" content="#0b1713">  
+<meta name="description" content="Tiruppur local shop directory in Tamil and English. Find shops, offers and contact details.">  
+<title>நம்ம ஊர் கடை | Namma Ooru Kadai</title>  
+<link rel="manifest" href="manifest.json">  
+<link rel="icon" href="icon-192.png">  
+<link rel="apple-touch-icon" href="icon-192.png">  
+<link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">  
+<style>  
+:root{  
+  --bg:#07130f;--surface:#0e211a;--surface-2:#132a21;--ink:#f1f7f3;  
+  --muted:#a2b8ad;--line:#244238;--green:#0d4a3d;--green-2:#17634f;  
+  --gold:#e8b64c;--gold-ink:#241a00;--danger:#e58b83;  
+  --shadow:0 16px 42px rgba(0,0,0,.22);color-scheme:dark;  
+}  
+:root[data-theme="light"]{  
+  --bg:#f4f3ed;--surface:#fffefa;--surface-2:#f0eee5;--ink:#14251e;  
+  --muted:#64766d;--line:#deded2;--green:#0d4a3d;--green-2:#17634f;  
+  --gold:#dcae42;--gold-ink:#241a00;--shadow:0 14px 34px rgba(29,44,35,.08);color-scheme:light;  
+}  
+*{box-sizing:border-box}  
+html{scroll-behavior:smooth;overscroll-behavior-y:contain}  
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Mukta Malar",Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom))}  
+button,input{font:inherit}  
+button,a{-webkit-tap-highlight-color:transparent}  
+button{cursor:pointer}  
+.shell{width:min(100%,760px);margin:auto;padding:14px 16px 28px}  
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}  
+.brand-mini{font-weight:800;letter-spacing:.2px;color:var(--muted);font-size:13px}  
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:21px}  
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d4a3d,#07382e 68%,#092b23);color:#fff;border:1px solid rgba(232,182,76,.35);border-bottom:5px solid var(--gold);border-radius:27px;padding:26px 22px 24px;box-shadow:var(--shadow)}  
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-72px;top:-76px;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}  
+.hero h1{position:relative;z-index:1;margin:0;max-width:85%;font-size:clamp(29px,7vw,39px);font-weight:800;line-height:1.2}  
+.hero p{position:relative;z-index:1;margin:9px 0 0;color:#d1e5dc;font-size:16px}  
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;margin-bottom:9px;color:#f4d58c;font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}  
+.search-wrap{position:relative;margin-top:17px}  
+.search-wrap .glass{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted);pointer-events:none}  
+#search{width:100%;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);padding:15px 46px 15px 45px;outline:none;box-shadow:0 5px 18px rgba(0,0,0,.08)}  
+#search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,182,76,.13)}  
+.clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:21px;padding:5px 10px}  
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:21px 2px 8px}  
+.section-head h2{font-size:17px;margin:0;font-weight:800}  
+.count{font-size:12px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:99px;white-space:nowrap}  
+.categories{display:flex;gap:8px;overflow-x:auto;padding:8px 1px 12px;scrollbar-width:none}  
+.categories::-webkit-scrollbar{display:none}  
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 15px;border-radius:99px;font-weight:700}  
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--gold);color:#fff;box-shadow:0 5px 15px rgba(0,0,0,.12)}  
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 5px}  
+.filter-btn{border:1px solid var(--line);border-radius:12px;padding:7px 11px;background:transparent;color:var(--muted);font-size:13px}  
+.filter-btn[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);border-color:var(--gold)}  
+.shop-list{display:grid;gap:12px;margin-top:8px}  
+.shop-card{background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:17px;box-shadow:0 8px 24px rgba(0,0,0,.07);min-width:0}  
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}  
+.shop-card h3{font-size:19px;line-height:1.3;margin:0;font-weight:800}  
+.category-label{display:inline-flex;margin-top:8px;border-radius:99px;background:var(--surface-2);color:var(--muted);padding:4px 10px;font-size:12px;font-weight:600}  
+.fav-btn{flex:0 0 auto;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);padding:7px 10px;font-size:12px;font-weight:700}  
+.fav-btn[aria-pressed="true"]{border-color:rgba(232,182,76,.65);color:var(--gold)}  
+.shop-meta{color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}  
+.shop-meta + .shop-meta{margin-top:5px}  
+.offer{margin-top:12px;border:1px solid rgba(232,182,76,.25);border-left:4px solid var(--gold);border-radius:10px;background:rgba(232,182,76,.07);padding:9px 11px;color:var(--ink);font-weight:700}  
+.status{font-size:12px;font-weight:700;margin-top:7px}  
+.status.unknown{color:var(--muted)}  
+.status.open{color:#5bd39b}.status.closed{color:var(--danger)}  
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:15px}  
+.action{display:flex;justify-content:center;align-items:center;gap:6px;min-height:45px;border:1px solid var(--line);border-radius:13px;padding:9px 8px;text-decoration:none;text-align:center;color:var(--ink);background:var(--surface-2);font-weight:700;font-size:14px}  
+.action:active,.chip:active,.fav-btn:active{transform:scale(.98)}  
+.action.primary{background:var(--green);border-color:var(--green);color:white}  
+.action.wide{grid-column:1/-1}  
+.empty{padding:30px 18px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);background:var(--surface)}  
+.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}  
+.add-card{margin-top:18px;border:1px dashed rgba(232,182,76,.5);border-radius:19px;padding:17px;background:linear-gradient(135deg,rgba(13,74,61,.24),rgba(232,182,76,.04))}  
+.add-card h3{margin:0 0 4px;font-size:17px}  
+.add-card p{margin:0 0 12px;color:var(--muted);font-size:13px}  
+.add-link{display:block;text-align:center;border-radius:13px;padding:11px;background:var(--gold);color:var(--gold-ink);text-decoration:none;font-weight:800}  
+.footer{padding:22px 4px 8px;text-align:center;color:var(--muted);font-size:12px}  
+.footer a{color:var(--muted)}  
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line)}  
+.bottom-inner{width:min(100%,560px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}  
+.nav-item{border:0;background:transparent;color:var(--muted);border-radius:13px;padding:7px 3px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}  
+.nav-item span:first-child{font-size:19px;line-height:1.2}  
+.nav-item[aria-pressed="true"]{background:var(--surface-2);color:var(--gold)}  
+.menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:39;display:none}  
+.menu-backdrop.show{display:block}  
+.drawer{position:fixed;z-index:40;right:0;top:0;bottom:0;width:min(310px,86vw);padding:calc(20px + env(safe-area-inset-top)) 17px calc(20px + env(safe-area-inset-bottom));background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .22s ease}  
+.drawer.show{transform:translateX(0)}  
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}  
+.drawer h2{margin:0;font-size:20px}  
+.drawer button,.drawer a{display:block;width:100%;text-align:left;margin:7px 0;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700}  
+.toast{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(83px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:11px 15px;background:var(--ink);color:var(--bg);border-radius:13px;text-align:center;box-shadow:var(--shadow)}  
+.toast:empty{display:none}  
+@media(min-width:600px){.shell{padding-top:24px}.hero{padding:34px 30px}.shop-list{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-card{display:flex;flex-direction:column}.actions{margin-top:auto;padding-top:14px}}  
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}  
+</style>  
+</head>  
+<body>  
+<main class="shell" id="app">  
+  <div class="topbar">  
+    <div class="brand-mini">✦ NAMMA OORU KADAI</div>  
+    <button class="icon-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false">☰</button>  
+  </div>  
+  <header class="hero">  
+    <div class="hero-kicker">✦ LOCAL • SIMPLE • USEFUL</div>  
+    <h1 id="brandTitle">நம்ம ஊர் கடை</h1>  
+    <p id="brandTag">உங்க தெரு கடைகள், உங்க கையில்</p>  
+  </header>  
+  <div class="search-wrap">  
+    <span class="glass">⌕</span>  
+    <input id="search" type="search" autocomplete="off" placeholder="கடை அல்லது பொருள் தேடுங்க" aria-label="Search shops or items">  
+    <button class="clear-search" id="clearSearch" aria-label="Clear search" hidden>×</button>  
+  </div>  
+  <div class="section-head"><h2 id="browseTitle">கடைகளைத் தேடலாம்</h2><span class="count" id="shopCount">0 கடைகள்</span></div>  
+  <nav class="categories" id="categories" aria-label="Shop categories"></nav>  
+  <div class="filters" id="filters"></div>  
+  <section class="shop-list" id="list" aria-live="polite"></section>  
+  <section class="add-card">  
+    <h3 id="addTitle">உங்கள் கடையைச் சேர்க்க வேண்டுமா?</h3>  
+    <p id="addDesc">கடை விவரங்களை எங்களுக்கு WhatsApp-ல் அனுப்புங்கள்.</p>  
+    <a class="add-link" id="addShop" href="https://wa.me/?text=Please%20add%20my%20shop" target="_blank" rel="noopener">＋ என் கடையைச் சேர்</a>  
+  </section>  
+  <footer class="footer">  
+    <p id="dataNote">கடை விவரங்களை தொடர்புகொள்வதற்கு முன் சரிபார்க்கவும்.</p>  
+    <a href="privacy.html">Privacy Policy</a>  
+    <span> · </span><a href="mailto:nammaoorukadai.app@gmail.com?subject=App%20feedback">Feedback</a>  
+    <p>© <span id="year"></span> Namma Ooru Kadai</p>  
+  </footer>  
+</main>  <div class="menu-backdrop" id="backdrop"></div>  
+<aside class="drawer" id="drawer" aria-label="App menu" aria-hidden="true">  
+  <div class="drawer-head"><h2 id="menuTitle">Menu</h2><button class="icon-btn" id="menuClose" aria-label="Close menu">×</button></div>  
+  <button id="languageBtn">🌐 தமிழ் / English</button>  
+  <button id="themeBtn">☀️ Light mode</button>  
+  <button id="shareAppBtn">↗ Share app</button>  
+  <a href="mailto:nammaoorukadai.app@gmail.com?subject=Report%20a%20problem">⚑ Report a problem</a>  
+  <a href="privacy.html">▤ Privacy Policy</a>  
+</aside>  
+<nav class="bottom-nav" aria-label="Main navigation">  
+  <div class="bottom-inner">  
+    <button class="nav-item" data-view="all" aria-pressed="true"><span>⌂</span><span id="navHome">Home</span></button>  
+    <button class="nav-item" data-view="offers" aria-pressed="false"><span>％</span><span id="navOffers">Offers</span></button>  
+    <button class="nav-item" data-view="favourites" aria-pressed="false"><span>☆</span><span id="navFavourites">Favourites</span></button>  
+    <button class="nav-item" data-view="all" aria-pressed="false" id="navAll"><span>▦</span><span id="navAllText">All shops</span></button>  
+  </div>  
+</nav>  
+<div class="toast" id="toast" role="status" aria-live="polite"></div>  <script src="app.js"></script>  </body>  
+</html>  
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}  
+/* Disable unwanted text selection */  
+body, body * {  
+  -webkit-user-select: none !important;  
+  user-select: none !important;  
+  -webkit-touch-callout: none !important;  
+}  /* Keep search input editable */
+input, textarea {
+-webkit-user-select: text !important;
+user-select: text !important;
 }
-:root[data-theme="light"]{
-  --bg:#f4f3ed;--surface:#fffefa;--surface-2:#f0eee5;--ink:#14251e;
-  --muted:#64766d;--line:#deded2;--green:#0d4a3d;--green-2:#17634f;
-  --gold:#dcae42;--gold-ink:#241a00;--shadow:0 14px 34px rgba(29,44,35,.08);color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overscroll-behavior-y:contain}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.55 "Mukta Malar",Inter,system-ui,sans-serif;
-  padding:env(safe-area-inset-top) 0 calc(98px + env(safe-area-inset-bottom));
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-}
-body, body *{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}
-input,textarea,select{-webkit-user-select:text !important;user-select:text !important;font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-.shell{width:min(100%,760px);margin:auto;padding:14px 16px 28px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px}
-.brand-mini{font-weight:800;letter-spacing:.2px;color:var(--muted);font-size:13px}
-.topbar-actions{display:flex;align-items:center;gap:8px}
-.pill-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700;position:relative}
-.pill-btn .badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:800;margin-left:5px}
-.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:21px;flex:0 0 auto}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d4a3d,#07382e 68%,#092b23);color:#fff;border:1px solid rgba(232,182,76,.35);border-bottom:5px solid var(--gold);border-radius:27px;padding:26px 22px 24px;box-shadow:var(--shadow)}
-.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-72px;top:-76px;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
-.hero h1{position:relative;z-index:1;margin:0;max-width:85%;font-size:clamp(29px,7vw,39px);font-weight:800;line-height:1.2}
-.hero p{position:relative;z-index:1;margin:9px 0 0;color:#d1e5dc;font-size:16px}
-.hero-kicker{display:inline-flex;align-items:center;gap:7px;margin-bottom:9px;color:#f4d58c;font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
-.search-wrap{position:relative;margin-top:17px}
-.search-wrap .glass{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted);pointer-events:none}
-#search{width:100%;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);padding:15px 46px 15px 45px;outline:none;box-shadow:0 5px 18px rgba(0,0,0,.08)}
-#search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,182,76,.13)}
-.clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:21px;padding:5px 10px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:21px 2px 8px}
-.section-head h2{font-size:17px;margin:0;font-weight:800}
-.count{font-size:12px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:99px;white-space:nowrap}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:8px 1px 12px;scrollbar-width:none}
-.categories::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 15px;border-radius:99px;font-weight:700}
-.chip[aria-pressed="true"]{background:var(--green);border-color:var(--gold);color:#fff;box-shadow:0 5px 15px rgba(0,0,0,.12)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
-.filter-btn,.sort-select{border:1px solid var(--line);border-radius:12px;padding:7px 11px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:600}
-.filter-btn[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);border-color:var(--gold)}
-.promo-strip{display:grid;gap:10px;margin:10px 0 14px}
-.promo-banner{background:linear-gradient(135deg,rgba(13,74,61,.45),rgba(232,182,76,.12));border:1px solid rgba(232,182,76,.48);border-radius:18px;padding:13px 15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.promo-tag{display:inline-block;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:6px}
-.promo-title{font-weight:800;font-size:15px}
-.promo-sub{color:var(--muted);font-size:12px;margin-top:2px}
-.mini-strip{margin:12px 0 4px}
-.mini-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.mini-scroll::-webkit-scrollbar{display:none}
-.mini-card{flex:0 0 210px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 13px;text-align:left;color:var(--ink)}
-.mini-card strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-card span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.shop-list{display:grid;gap:12px;margin-top:8px}
-.shop-card{background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:17px;box-shadow:0 8px 24px rgba(0,0,0,.07);min-width:0;position:relative}
-.shop-card.featured{border-color:rgba(232,182,76,.65)}
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.shop-card h3{font-size:19px;line-height:1.3;margin:0;font-weight:800}
-.badges-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
-.category-label{display:inline-flex;border-radius:99px;background:var(--surface-2);color:var(--muted);padding:4px 10px;font-size:12px;font-weight:600}
-.badge-verified{display:inline-flex;align-items:center;gap:4px;border-radius:99px;background:rgba(91,211,155,.14);color:#5bd39b;border:1px solid rgba(91,211,155,.35);padding:3px 9px;font-size:11px;font-weight:700}
-.badge-trend{display:inline-flex;align-items:center;gap:4px;border-radius:99px;background:rgba(232,182,76,.15);color:var(--gold);border:1px solid rgba(232,182,76,.4);padding:3px 9px;font-size:11px;font-weight:700}
-.rating-pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);padding:3px 9px;font-size:12px;font-weight:700;color:var(--gold)}
-.fav-btn{flex:0 0 auto;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);padding:7px 10px;font-size:12px;font-weight:700}
-.fav-btn[aria-pressed="true"]{border-color:rgba(232,182,76,.65);color:var(--gold)}
-.shop-meta{color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere;font-size:14px}
-.shop-meta + .shop-meta{margin-top:4px}
-.offer{margin-top:11px;border:1px solid rgba(232,182,76,.25);border-left:4px solid var(--gold);border-radius:10px;background:rgba(232,182,76,.07);padding:9px 11px;color:var(--ink);font-weight:700;font-size:13px}
-.status{font-size:12px;font-weight:700;margin-top:7px}
-.status.unknown{color:var(--muted)}
-.status.open{color:#5bd39b}.status.closed{color:var(--danger)}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.action{display:flex;justify-content:center;align-items:center;gap:6px;min-height:43px;border:1px solid var(--line);border-radius:13px;padding:8px 8px;text-decoration:none;text-align:center;color:var(--ink);background:var(--surface-2);font-weight:700;font-size:13px}
-.action:active,.chip:active,.fav-btn:active{transform:scale(.98)}
-.action.primary{background:var(--green);border-color:var(--green);color:#fff}
-.action.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
-.action.wide{grid-column:1/-1}
-.empty{padding:30px 18px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);background:var(--surface);grid-column:1/-1}
-.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-.add-card{margin-top:18px;border:1px dashed rgba(232,182,76,.5);border-radius:19px;padding:17px;background:linear-gradient(135deg,rgba(13,74,61,.24),rgba(232,182,76,.04))}
-.add-card h3{margin:0 0 4px;font-size:17px}
-.add-card p{margin:0 0 12px;color:var(--muted);font-size:13px}
-.add-link{display:block;text-align:center;border-radius:13px;padding:11px;background:var(--gold);color:var(--gold-ink);text-decoration:none;font-weight:800}
-.footer{padding:22px 4px 8px;text-align:center;color:var(--muted);font-size:12px}
-.footer a{color:var(--muted)}
-.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
-.bottom-inner{width:min(100%,640px);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.nav-item{border:0;background:transparent;color:var(--muted);border-radius:13px;padding:7px 2px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav-item span:first-child{font-size:18px;line-height:1.2}
-.nav-item[aria-pressed="true"]{background:var(--surface-2);color:var(--gold)}
-.menu-backdrop,.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:39;display:none}
-.menu-backdrop.show,.modal-backdrop.show{display:block}
-.drawer{position:fixed;z-index:40;right:0;top:0;bottom:0;width:min(320px,88vw);padding:calc(20px + env(safe-area-inset-top)) 17px calc(20px + env(safe-area-inset-bottom));background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .22s ease;overflow-y:auto}
-.drawer.show{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.drawer h2{margin:0;font-size:20px}
-.drawer button,.drawer a{display:block;width:100%;text-align:left;margin:7px 0;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700}
-.modal{position:fixed;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,680px);max-height:88vh;overflow-y:auto;background:var(--surface);border:1px solid rgba(232,182,76,.45);border-radius:24px;padding:20px;box-shadow:var(--shadow);display:none}
-.modal.show{display:block}
-.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
-.modal-head h2,.modal-head h3{margin:0;font-size:20px}
-.close-modal{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:20px;flex:0 0 auto}
-.panel-box{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-.field label{font-size:12px;font-weight:700;color:var(--muted)}
-.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 12px;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
-.product-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:8px}
-.qty-box{display:inline-flex;align-items:center;gap:6px}
-.qty-btn{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:800}
-.review-item{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);margin-bottom:8px}
-.notice-warn{font-size:12px;color:var(--gold);background:rgba(232,182,76,.1);border:1px solid rgba(232,182,76,.35);border-radius:12px;padding:10px 12px;margin-bottom:12px}
-.admin-shop-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:8px}
-.btn-sm{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface-2);color:var(--ink);font-size:12px;font-weight:700}
-.btn-danger{border-color:rgba(229,139,131,.5);color:var(--danger)}
-.toast{position:fixed;z-index:65;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:11px 15px;background:var(--ink);color:var(--bg);border-radius:13px;text-align:center;box-shadow:var(--shadow);font-weight:700}
-.toast:empty{display:none}
-@media(min-width:600px){.shell{padding-top:24px}.hero{padding:34px 30px}.shop-list{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-card{display:flex;flex-direction:column}.actions{margin-top:auto;padding-top:14px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-<body>
-<main class="shell" id="app">
-  <div class="topbar">
-    <div class="brand-mini">✦ NAMMA OORU KADAI • TIRUPPUR</div>
-    <div class="topbar-actions">
-      <button class="pill-btn" id="notifyBtn" aria-label="Notifications">🔔 <span id="notifyLabel">Alerts</span><span class="badge" id="notifyBadge">0</span></button>
-      <button class="icon-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
-  </div>
-  <header class="hero">
-    <div class="hero-kicker">✦ LOCAL • SIMPLE • USEFUL</div>
-    <h1 id="brandTitle">நம்ம ஊர் கடை</h1>
-    <p id="brandTag">உங்க தெரு கடைகள், உங்க கையில்</p>
-  </header>
-  <div class="search-wrap">
-    <span class="glass">⌕</span>
-    <input id="search" type="search" autocomplete="off" placeholder="கடை அல்லது பொருள் தேடுங்க" aria-label="Search shops or items">
-    <button class="clear-search" id="clearSearch" aria-label="Clear search" hidden>×</button>
-  </div>
-  <div class="section-head"><h2 id="browseTitle">கடைகளைத் தேடலாம்</h2><span class="count" id="shopCount">0 கடைகள்</span></div>
-  <nav class="categories" id="categories" aria-label="Shop categories"></nav>
-  <div class="filters" id="filters">
-    <button class="filter-btn" data-filter="open" aria-pressed="false" id="fltOpen">Open Now</button>
-    <button class="filter-btn" data-filter="verified" aria-pressed="false" id="fltVerified">Verified</button>
-    <button class="filter-btn" data-filter="trending" aria-pressed="false" id="fltTrending">Trending</button>
-    <button class="filter-btn" data-filter="promoted" aria-pressed="false" id="fltPromoted">Promoted</button>
-    <button class="filter-btn" data-filter="nearby" aria-pressed="false" id="fltNearby">Nearby GPS</button>
-    <select class="sort-select" id="sortSelect" aria-label="Sort shops">
-      <option value="default">Sort: Featured</option>
-      <option value="rating">Rating (High → Low)</option>
-      <option value="distance">Distance (Nearest)</option>
-      <option value="name">Name (A–Z)</option>
-    </select>
-  </div>
-  <section class="promo-strip" id="promoStrip" aria-label="Paid Promotions"></section>
-  <section class="mini-strip" id="trendingStrip" aria-label="Trending Shops"></section>
-  <section class="mini-strip" id="recentStrip" aria-label="Recently Viewed Shops"></section>
-  <section class="shop-list" id="list" aria-live="polite"></section>
-  <section class="add-card">
-    <h3 id="addTitle">உங்கள் கடையைச் சேர்க்க வேண்டுமா?</h3>
-    <p id="addDesc">கடை விவரங்களை எங்களுக்கு WhatsApp-ல் அனுப்புங்கள் அல்லது Shop Owner Dashboard மூலம் நிர்வகிக்கவும்.</p>
-    <div class="actions" style="margin-top:0">
-      <a class="add-link" id="addShop" href="https://wa.me/?text=Please%20add%20my%20shop" target="_blank" rel="noopener">＋ என் கடையைச் சேர்</a>
-      <button class="action primary" id="openOwnerFromCard">🏪 Shop Owner Dashboard</button>
-    </div>
-  </section>
-  <footer class="footer">
-    <p id="dataNote">கடை விவரங்களை தொடர்புகொள்வதற்கு முன் சரிபார்க்கவும். Demo PIN / localStorage mode (no cloud DB or payment gateway).</p>
-    <a href="privacy.html">Privacy Policy</a>
-    <span> · </span><a href="mailto:nammaoorukadai.app@gmail.com?subject=App%20feedback">Feedback</a>
-    <p>© <span id="year"></span> Namma Ooru Kadai</p>
-  </footer>
-</main>
-<div class="menu-backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer" aria-label="App menu" aria-hidden="true">
-  <div class="drawer-head"><h2 id="menuTitle">Menu</h2><button class="icon-btn" id="menuClose" aria-label="Close menu">×</button></div>
-  <button id="languageBtn">🌐 தமிழ் / English</button>
-  <button id="themeBtn">☀️ Light mode</button>
-  <button id="gpsBtn">📍 Detect Nearby GPS</button>
-  <button id="ownerDrawerBtn">🏪 Shop Owner Dashboard</button>
-  <button id="adminDrawerBtn">🛡️ Admin CRUD Panel</button>
-  <button id="promoDrawerBtn">✨ Paid Promotion Section</button>
-  <button id="notifyDrawerBtn">🔔 Notifications</button>
-  <button id="shareAppBtn">↗ Share app</button>
-  <button id="resetSeedBtn">↺ Reset Default 16 Shops</button>
-  <a href="mailto:nammaoorukadai.app@gmail.com?subject=Report%20a%20problem">⚑ Report a problem</a>
-  <a href="privacy.html">▤ Privacy Policy</a>
-</aside>
-<div class="modal-backdrop" id="modalBackdrop"></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-head">
-    <div><h2 id="modalTitle">Modal</h2><div id="modalSubtitle" style="font-size:12px;color:var(--muted)"></div></div>
-    <button class="close-modal" id="closeModal" aria-label="Close modal">×</button>
-  </div>
-  <div id="modalBody"></div>
-</div>
-<nav class="bottom-nav" aria-label="Main navigation">
-  <div class="bottom-inner">
-    <button class="nav-item" data-view="all" aria-pressed="true"><span>⌂</span><span id="navHome">Home</span></button>
-    <button class="nav-item" data-view="offers" aria-pressed="false"><span>％</span><span id="navOffers">Offers</span></button>
-    <button class="nav-item" data-view="favourites" aria-pressed="false"><span>☆</span><span id="navFavourites">Favourites</span></button>
-    <button class="nav-item" data-view="trending" aria-pressed="false"><span>🔥</span><span id="navTrending">Trending</span></button>
-    <button class="nav-item" data-view="owner" aria-pressed="false"><span>🏪</span><span id="navOwner">Owner</span></button>
-  </div>
-</nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-  (function(){
-  "use strict";
-
-  const STORAGE_KEYS = {
-    shops: "nok_shops_v1",
-    favs: "nok_favs_v1",
-    reviews: "nok_reviews_v1",
-    recent: "nok_recent_v1",
-    lang: "nok_lang_v1",
-    theme: "nok_theme_v1",
-    notifs: "nok_notifs_v1",
-    promos: "nok_promos_v1"
-  };
-
-  const DEMO_ADMIN_PIN = "2026";
-
-  const SEED_SHOPS = [
-    {
-      id:"s1", nameTa:"ஸ்ரீ குமரன் டெக்ஸ்டைல்ஸ்", nameEn:"Sri Kumaran Textiles",
-      catTa:"ஜவுளி & ஆடை", catEn:"Textiles", areaTa:"பல்லடம் ரோடு, திருப்பூர்", areaEn:"Palladam Road, Tiruppur",
-      phone:"9842211001", hours:"09:00-21:30", verified:true, trending:true, promoted:true,
-      lat:11.1085, lng:77.3411,
-      offerTa:"₹1,500 மேல் வாங்கினால் 10% தள்ளுபடி", offerEn:"10% off above ₹1,500",
-      products:[
-        {id:"p1", name:"Cotton Banian Pack (3)", price:420, unit:"pack"},
-        {id:"p2", name:"Export Surplus T-Shirt", price:299, unit:"pc"},
-        {id:"p3", name:"Kids Leggings", price:180, unit:"pc"}
-      ]
-    },
-    {
-      id:"s2", nameTa:"அண்ணாச்சி மளிகை & சூப்பர் மார்க்கெட்", nameEn:"Annachi Maligai & Super Market",
-      catTa:"மளிகை", catEn:"Groceries", areaTa:"காங்கேயம் ரோடு, திருப்பூர்", areaEn:"Kangeyam Road, Tiruppur",
-      phone:"9842211002", hours:"07:00-22:00", verified:true, trending:true, promoted:false,
-      lat:11.0992, lng:77.3504,
-      offerTa:"5kg அரிசிக்கு 1kg சர்க்கரை இலவசம்", offerEn:"1kg Sugar free on 5kg Rice",
-      products:[
-        {id:"p4", name:"Ponni Raw Rice (5kg)", price:295, unit:"bag"},
-        {id:"p5", name:"Cold Pressed Groundnut Oil (1L)", price:210, unit:"L"},
-        {id:"p6", name:"Toor Dal (1kg)", price:155, unit:"kg"}
-      ]
-    },
-    {
-      id:"s3", nameTa:"கொங்கு நாடு மெஸ்", nameEn:"Kongu Nadu Mess",
-      catTa:"உணவகம்", catEn:"Food", areaTa:"குமார் நகர், திருப்பூர்", areaEn:"Kumar Nagar, Tiruppur",
-      phone:"9842211003", hours:"07:30-22:30", verified:true, trending:true, promoted:false,
-      lat:11.1142, lng:77.3348,
-      offerTa:"மதிய Meals Combo ₹120 மட்டும்", offerEn:"Lunch Meals Combo at ₹120",
-      products:[
-        {id:"p7", name:"Kongu Meals", price:120, unit:"plate"},
-        {id:"p8", name:"Kari Dosa", price:140, unit:"pc"},
-        {id:"p9", name:"Parotta Set (2)", price:50, unit:"set"}
-      ]
-    },
-    {
-      id:"s4", nameTa:"திருப்பூர் மொபைல் வேர்ல்ட்", nameEn:"Tiruppur Mobile World",
-      catTa:"மொபைல் & எலக்ட்ரானிக்ஸ்", catEn:"Mobile & Electronics", areaTa:"கோர்ட் ரோடு, திருப்பூர்", areaEn:"Court Road, Tiruppur",
-      phone:"9842211004", hours:"09:30-21:00", verified:true, trending:false, promoted:false,
-      lat:11.1061, lng:77.3446,
-      offerTa:"Tempered Glass + Back Cover ₹199", offerEn:"Tempered Glass + Cover ₹199",
-      products:[
-        {id:"p10", name:"Fast Charger 33W", price:699, unit:"pc"},
-        {id:"p11", name:"Neckband Earphones", price:549, unit:"pc"}
-      ]
-    },
-    {
-      id:"s5", nameTa:"காவேரி மெடிக்கல்ஸ்", nameEn:"Cauvery Medicals",
-      catTa:"மருந்தகம்", catEn:"Pharmacy", areaTa:"அவினாசி ரோடு, திருப்பூர்", areaEn:"Avinashi Road, Tiruppur",
-      phone:"9842211005", hours:"00:00-23:59", verified:true, trending:false, promoted:false,
-      lat:11.1205, lng:77.3392,
-      offerTa:"Generic மருந்துகளுக்கு 15% சலுகை", offerEn:"15% savings on select generics",
-      products:[
-        {id:"p12", name:"Digital Thermometer", price:220, unit:"pc"},
-        {id:"p13", name:"First Aid Kit", price:340, unit:"box"}
-      ]
-    },
-    {
-      id:"s6", nameTa:"பனியன் சிட்டி ஹோசியரி", nameEn:"Banian City Hosiery",
-      catTa:"ஜவுளி & ஆடை", catEn:"Textiles", areaTa:"காலேஜ் ரோடு, திருப்பூர்", areaEn:"College Road, Tiruppur",
-      phone:"9842211006", hours:"09:00-20:30", verified:true, trending:true, promoted:true,
-      lat:11.1128, lng:77.3489,
-      offerTa:"3 Men Polo Tees ₹799", offerEn:"3 Men Polo Tees for ₹799",
-      products:[
-        {id:"p14", name:"Men Polo T-Shirt", price:280, unit:"pc"},
-        {id:"p15", name:"Thermal Innerwear", price:360, unit:"set"}
-      ]
-    },
-    {
-      id:"s7", nameTa:"மல்லிகை பூ & பழக்கடை", nameEn:"Malligai Poo & Fruits",
-      catTa:"பூ & பழம்", catEn:"Flowers & Fruits", areaTa:"பழைய பஸ் ஸ்டாண்ட், திருப்பூர்", areaEn:"Old Bus Stand, Tiruppur",
-      phone:"9842211007", hours:"06:00-21:30", verified:false, trending:false, promoted:false,
-      lat:11.1074, lng:77.3395,
-      offerTa:"மாலை 6 மணிக்கு மேல் 10% ஆஃபர்", offerEn:"10% off after 6 PM",
-      products:[
-        {id:"p16", name:"Madurai Malli (100g)", price:85, unit:"100g"},
-        {id:"p17", name:"Nendran Banana (1kg)", price:70, unit:"kg"}
-      ]
-    },
-    {
-      id:"s8", nameTa:"ஸ்ரீ லக்ஷ்மி பேக்கரி & ஸ்வீட்ஸ்", nameEn:"Sri Lakshmi Bakery & Sweets",
-      catTa:"பேக்கரி & ஸ்வீட்ஸ்", catEn:"Bakery & Sweets", areaTa:"தாராபுரம் ரோடு, திருப்பூர்", areaEn:"Dharapuram Road, Tiruppur",
-      phone:"9842211008", hours:"07:30-22:00", verified:true, trending:false, promoted:false,
-      lat:11.0945, lng:77.3422,
-      offerTa:"1kg மைசூர் பாகு வாங்கினால் 100g இலவசம்", offerEn:"100g free on 1kg Mysore Pak",
-      products:[
-        {id:"p18", name:"Milk Bread", price:45, unit:"loaf"},
-        {id:"p19", name:"Ghee Mysore Pak (250g)", price:160, unit:"box"}
-      ]
-    },
-    {
-      id:"s9", nameTa:"நியூ பாரத் ஹார்ட்வேர்ஸ்", nameEn:"New Bharath Hardwares",
-      catTa:"ஹார்ட்வேர் & எலக்ட்ரிக்கல்", catEn:"Hardware & Electrical", areaTa:"மங்கலம் ரோடு, திருப்பூர்", areaEn:"Mangalam Road, Tiruppur",
-      phone:"9842211009", hours:"08:30-20:30", verified:true, trending:false, promoted:false,
-      lat:11.1191, lng:77.3561,
-      offerTa:"LED Bulbs 5 Pack ₹375", offerEn:"LED Bulbs 5-Pack at ₹375",
-      products:[
-        {id:"p20", name:"9W LED Bulb (5 pcs)", price:375, unit:"pack"},
-        {id:"p21", name:"PVC Pipe Glue", price:95, unit:"tin"}
-      ]
-    },
-    {
-      id:"s10", nameTa:"ராயல் ஆப்டிகல்ஸ்", nameEn:"Royal Opticals",
-      catTa:"கண்ணாடி கடை", catEn:"Opticals", areaTa:"புஷ்பா தியேட்டர் ரோடு, திருப்பூர்", areaEn:"Pushpa Theatre Road, Tiruppur",
-      phone:"9842211010", hours:"09:30-21:00", verified:true, trending:false, promoted:false,
-      lat:11.1112, lng:77.3364,
-      offerTa:"Free Eye Checkup + Blue Cut Lens ₹599", offerEn:"Free Eye Check + Blue Cut ₹599",
-      products:[
-        {id:"p22", name:"Blue Cut Spectacles", price:599, unit:"pair"},
-        {id:"p23", name:"Lens Cleaning Kit", price:120, unit:"kit"}
-      ]
-    },
-    {
-      id:"s11", nameTa:"வெற்றி ஆட்டோ ஸ்பேர்ஸ்", nameEn:"Vetri Auto Spares",
-      catTa:"ஆட்டோமொபைல்", catEn:"Automobile", areaTa:"பெருமாநல்லூர் ரோடு, திருப்பூர்", areaEn:"Perumanallur Road, Tiruppur",
-      phone:"9842211011", hours:"08:30-20:00", verified:false, trending:false, promoted:false,
-      lat:11.1272, lng:77.3478,
-      offerTa:"Engine Oil Change Service ₹150", offerEn:"Engine Oil Service at ₹150",
-      products:[
-        {id:"p24", name:"2T/4T Engine Oil (1L)", price:410, unit:"L"},
-        {id:"p25", name:"Brake Shoe Set", price:320, unit:"set"}
-      ]
-    },
-    {
-      id:"s12", nameTa:"சக்தி ஸ்டேஷனரி & ஜெராக்ஸ்", nameEn:"Sakthi Stationery & Xerox",
-      catTa:"புத்தகம் & ஸ்டேஷனரி", catEn:"Stationery", areaTa:"ராயபுரம், திருப்பூர்", areaEn:"Rayapuram, Tiruppur",
-      phone:"9842211012", hours:"08:00-21:30", verified:true, trending:false, promoted:false,
-      lat:11.1038, lng:77.3315,
-      offerTa:"A4 Ream வாங்கினால் Pen Pack இலவசம்", offerEn:"Free Pen Pack on A4 Ream",
-      products:[
-        {id:"p26", name:"A4 Copier Paper (500 sheets)", price:265, unit:"ream"},
-        {id:"p27", name:"Long Notebook (6 pcs)", price:240, unit:"pack"}
-      ]
-    },
-    {
-      id:"s13", nameTa:"தென்றல் சலூன் & ஸ்பா", nameEn:"Thendral Saloon & Spa",
-      catTa:"பியூட்டி & சலூன்", catEn:"Salon & Beauty", areaTa:"செரங்காடு, திருப்பூர்", areaEn:"Serangadu, Tiruppur",
-      phone:"9842211013", hours:"09:00-21:00", verified:false, trending:false, promoted:false,
-      lat:11.1165, lng:77.3267,
-      offerTa:"Haircut + Beard Trim ₹199", offerEn:"Haircut + Beard Trim ₹199",
-      products:[
-        {id:"p28", name:"Haircut & Trim", price:199, unit:"service"},
-        {id:"p29", name:"Detan Facial", price:499, unit:"service"}
-      ]
-    },
-    {
-      id:"s14", nameTa:"கார்த்திக் பூஜை ஸ்டோர்ஸ்", nameEn:"Karthik Pooja Stores",
-      catTa:"பூஜை & பரிசு", catEn:"Pooja & Gifts", areaTa:"தாராபுரம் மெயின், திருப்பூர்", areaEn:"Dharapuram Main, Tiruppur",
-      phone:"9842211014", hours:"07:30-21:00", verified:true, trending:false, promoted:false,
-      lat:11.0919, lng:77.3469,
-      offerTa:"விளக்கு எண்ணெய் 2L combo 8% off", offerEn:"8% off Lamp Oil 2L combo",
-      products:[
-        {id:"p30", name:"Brass Vilakku (Small)", price:250, unit:"pc"},
-        {id:"p31", name:"Deepam Oil (1L)", price:145, unit:"L"}
-      ]
-    },
-    {
-      id:"s15", nameTa:"பசுமை காய்கறி அங்காடி", nameEn:"Pasumai Vegetables",
-      catTa:"காய்கறி", catEn:"Vegetables", areaTa:"உடுமலை ரோடு, திருப்பூர்", areaEn:"Udumalai Road, Tiruppur",
-      phone:"9842211015", hours:"06:00-22:00", verified:true, trending:true, promoted:false,
-      lat:11.0967, lng:77.3342,
-      offerTa:"நாட்டு காய்கறி Combo ₹199", offerEn:"Country Veg Combo at ₹199",
-      products:[
-        {id:"p32", name:"Tomato (1kg)", price:36, unit:"kg"},
-        {id:"p33", name:"Small Onion (1kg)", price:78, unit:"kg"}
-      ]
-    },
-    {
-      id:"s16", nameTa:"எவர்சில்வர் & ஹோம் நீட்ஸ்", nameEn:"Eversilver & Home Needs",
-      catTa:"வீட்டு உபயோகம்", catEn:"Home Needs", areaTa:"சோமனூர் ரோடு, திருப்பூர்", areaEn:"Somanur Road, Tiruppur",
-      phone:"9842211016", hours:"09:00-21:00", verified:true, trending:false, promoted:false,
-      lat:11.1243, lng:77.3612,
-      offerTa:"Steel Dinner Set 15% off", offerEn:"15% off Steel Dinner Set",
-      products:[
-        {id:"p34", name:"Steel Tiffin Carrier (3-tier)", price:380, unit:"pc"},
-        {id:"p35", name:"Pressure Cooker 3L", price:1150, unit:"pc"}
-      ]
-    }
-  ];
-
-  const DEFAULT_NOTIFS = [
-    {id:"n1", titleTa:"ஸ்ரீ குமரன் டெக்ஸ்டைல்ஸ் - 10% ஆஃபர்", titleEn:"Sri Kumaran Textiles - 10% Offer", time:"Today", read:false},
-    {id:"n2", titleTa:"புதிய Verified கடைகள் சேர்க்கப்பட்டுள்ளன", titleEn:"New Verified Tiruppur shops live", time:"Yesterday", read:false}
-  ];
-
-  const DEFAULT_PROMOS = [
-    {id:"pr1", shopId:"s1", plan:"Gold Spotlight (Demo)", noteTa:"பல்லடம் ரோடு ஜவுளி சிறப்பு விளம்பரம்", noteEn:"Palladam Rd festive spotlight"},
-    {id:"pr2", shopId:"s6", plan:"Top Banner (Demo)", noteTa:"திருப்பூர் ஹோசியரி Combo Offer", noteEn:"Tiruppur hosiery combo boost"}
-  ];
-
-  const I18N = {
-    ta:{
-      brandTitle:"நம்ம ஊர் கடை", brandTag:"உங்க தெரு கடைகள், உங்க கையில்",
-      searchPlaceholder:"கடை, பொருள் அல்லது பகுதி தேடுங்க", browseTitle:"கடைகளைத் தேடலாம்",
-      allCat:"எல்லாம்", offers:"சலுகைகள்", favs:"விருப்பமானவை", trending:"ட்ரெண்டிங்", owner:"கடை உரிமையாளர்",
-      home:"முகப்பு", addTitle:"உங்கள் கடையைச் சேர்க்க வேண்டுமா?",
-      addDesc:"கடை விவரங்களை WhatsApp-ல் அனுப்புங்கள் அல்லது Owner Dashboard மூலம் நிர்வகிக்கவும்.",
-      addShop:"＋ என் கடையைச் சேர்",
-      dataNote:"தொடர்புகொள்வதற்கு முன் விவரங்களை சரிபார்க்கவும். Demo PIN / localStorage mode (no real DB or payment gateway).",
-      openNow:"இப்போது திறந்துள்ளது", verified:"Verified", promoted:"Promoted", nearby:"அருகிலுள்ளவை (GPS)",
-      shopsSuffix:"கடைகள்", viewProfile:"விவரம் & பொருட்கள்", whatsappOrder:"WhatsApp ஆர்டர்",
-      mapsNav:"Maps வழி", call:"அழை", favAdd:"☆ சேர்", favSaved:"★ சேமிக்கப்பட்டது",
-      openStatus:"திறந்துள்ளது", closedStatus:"மூடப்பட்டுள்ளது", unknownStatus:"நேரம் குறிப்பிடப்படவில்லை",
-      alerts:"Alerts", recentTitle:"சமீபத்தில் பார்த்த கடைகள்", trendingTitle:"ட்ரெண்டிங் கடைகள்"
-    },
-    en:{
-      brandTitle:"Namma Ooru Kadai", brandTag:"Your street shops, in your hands",
-      searchPlaceholder:"Search shop, product, price or area", browseTitle:"Browse Tiruppur Shops",
-      allCat:"All", offers:"Offers", favs:"Favourites", trending:"Trending", owner:"Owner",
-      home:"Home", addTitle:"Want to list your shop?",
-      addDesc:"Send details on WhatsApp or manage via Shop Owner Dashboard.",
-      addShop:"＋ Add my shop",
-      dataNote:"Verify details before visiting. Demo PIN / localStorage mode (no real DB or payment gateway).",
-      openNow:"Open Now", verified:"Verified", promoted:"Promoted", nearby:"Nearby GPS",
-      shopsSuffix:"shops", viewProfile:"Profile & Items", whatsappOrder:"WhatsApp Order",
-      mapsNav:"Maps Nav", call:"Call", favAdd:"☆ Save", favSaved:"★ Saved",
-      openStatus:"Open now", closedStatus:"Closed", unknownStatus:"Hours not listed",
-      alerts:"Alerts", recentTitle:"Recently Viewed", trendingTitle:"Trending Shops"
-    }
-  };
-
-  function safeRead(key, fallback){
-    try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }catch(_){ return fallback; }
-  }
-  function safeWrite(key, val){
-    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(_){}
-  }
-
-  let state = {
-    shops: safeRead(STORAGE_KEYS.shops, SEED_SHOPS),
-    favs: safeRead(STORAGE_KEYS.favs, ["s1","s3"]),
-    reviews: safeRead(STORAGE_KEYS.reviews, {
-      s1:[{author:"Karthik",rating:5,text:"Good cotton quality at Palladam Road."}],
-      s3:[{author:"Divya",rating:4.5,text:"Authentic Kongu meals."}]
-    }),
-    recent: safeRead(STORAGE_KEYS.recent, []),
-    notifs: safeRead(STORAGE_KEYS.notifs, DEFAULT_NOTIFS),
-    promos: safeRead(STORAGE_KEYS.promos, DEFAULT_PROMOS),
-    lang: localStorage.getItem(STORAGE_KEYS.lang) || "ta",
-    theme: localStorage.getItem(STORAGE_KEYS.theme) || "dark",
-    view: "all", category: "ALL", query: "", sort: "default",
-    filters: {open:false, verified:false, trending:false, promoted:false, nearby:false},
-    gps: null, adminUnlocked: false, cart: {}
-  };
-
-  if(!Array.isArray(state.shops) || state.shops.length === 0){
-    state.shops = SEED_SHOPS.slice();
-    safeWrite(STORAGE_KEYS.shops, state.shops);
-  }
-
-  const el = {
-    search: document.getElementById("search"), clearSearch: document.getElementById("clearSearch"),
-    categories: document.getElementById("categories"), list: document.getElementById("list"),
-    shopCount: document.getElementById("shopCount"), promoStrip: document.getElementById("promoStrip"),
-    trendingStrip: document.getElementById("trendingStrip"), recentStrip: document.getElementById("recentStrip"),
-    toast: document.getElementById("toast"), drawer: document.getElementById("drawer"),
-    backdrop: document.getElementById("backdrop"), menuOpen: document.getElementById("menuOpen"),
-    modal: document.getElementById("modal"), modalBackdrop: document.getElementById("modalBackdrop"),
-    modalTitle: document.getElementById("modalTitle"), modalSubtitle: document.getElementById("modalSubtitle"),
-    modalBody: document.getElementById("modalBody"), notifyBadge: document.getElementById("notifyBadge"),
-    sortSelect: document.getElementById("sortSelect")
-  };
-
-  function t(key){ return (I18N[state.lang] || I18N.ta)[key] || key; }
-  function shopName(s){ return state.lang === "ta" ? s.nameTa : s.nameEn; }
-  function shopCat(s){ return state.lang === "ta" ? s.catTa : s.catEn; }
-  function shopArea(s){ return state.lang === "ta" ? s.areaTa : s.areaEn; }
-  function shopOffer(s){ return state.lang === "ta" ? s.offerTa : s.offerEn; }
-  function esc(str){
-    return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
-  function toast(msg){
-    el.toast.textContent = msg;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(()=>{ el.toast.textContent = ""; }, 2800);
-  }
-  function isOpenNow(hours){
-    if(!hours || !hours.includes("-")) return "unknown";
-    const [start, end] = hours.split("-");
-    const [sh, sm] = start.split(":").map(Number);
-    const [eh, em] = end.split(":").map(Number);
-    if([sh,sm,eh,em].some(Number.isNaN)) return "unknown";
-    const now = new Date(), cur = now.getHours()*60 + now.getMinutes();
-    const sMin = sh*60 + sm, eMin = eh*60 + em;
-    return eMin >= sMin ? (cur >= sMin && cur <= eMin ? "open" : "closed") : (cur >= sMin || cur <= eMin ? "open" : "closed");
-  }
-  function haversineKm(lat1, lon1, lat2, lon2){
-    if([lat1,lon1,lat2,lon2].some(v => typeof v !== "number" || Number.isNaN(v))) return null;
-    const R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
-    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-  }
-  function getAvgRating(shopId){
-    const list = state.reviews[shopId] || [];
-    if(!list.length) return {avg:4.3, count:0};
-    return {avg:+(list.reduce((a,r)=>a+Number(r.rating||0),0)/list.length).toFixed(1), count:list.length};
-  }
-  function mapsUrl(s){
-    if(typeof s.lat === "number" && typeof s.lng === "number") return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat+","+s.lng)}`;
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.nameEn+" "+s.areaEn)}`;
-  }
-  function buildWhatsAppOrderUrl(shop, itemsText){
-    const phone = "91" + String(shop.phone || "").replace(/\D/g,"").slice(-10);
-    return `https://wa.me/${phone}?text=${encodeURIComponent(`Hello ${shop.nameEn}, I would like to order from Namma Ooru Kadai:\n${itemsText || "- General enquiry"}`)}`;
-  }
-  function applyTheme(){
-    document.documentElement.setAttribute("data-theme", state.theme);
-    localStorage.setItem(STORAGE_KEYS.theme, state.theme);
-    document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
-  }
-  function applyLang(){
-    document.documentElement.lang = state.lang;
-    localStorage.setItem(STORAGE_KEYS.lang, state.lang);
-    document.getElementById("brandTitle").textContent = t("brandTitle");
-    document.getElementById("brandTag").textContent = t("brandTag");
-    el.search.placeholder = t("searchPlaceholder");
-    document.getElementById("browseTitle").textContent = t("browseTitle");
-    document.getElementById("addTitle").textContent = t("addTitle");
-    document.getElementById("addDesc").textContent = t("addDesc");
-    document.getElementById("addShop").textContent = t("addShop");
-    document.getElementById("dataNote").textContent = t("dataNote");
-    document.getElementById("fltOpen").textContent = t("openNow");
-    document.getElementById("fltVerified").textContent = t("verified");
-    document.getElementById("fltPromoted").textContent = t("promoted");
-    document.getElementById("fltTrending").textContent = t("trending");
-    document.getElementById("fltNearby").textContent = t("nearby");
-    document.getElementById("navHome").textContent = t("home");
-    document.getElementById("navOffers").textContent = t("offers");
-    document.getElementById("navFavourites").textContent = t("favs");
-    document.getElementById("navTrending").textContent = t("trending");
-    document.getElementById("navOwner").textContent = t("owner");
-    document.getElementById("notifyLabel").textContent = t("alerts");
-  }
-  function renderCategories(){
-    const cats = [...new Set(state.shops.map(s => shopCat(s)))];
-    el.categories.innerHTML = "";
-    const allBtn = document.createElement("button");
-    allBtn.className = "chip"; allBtn.textContent = t("allCat");
-    allBtn.setAttribute("aria-pressed", state.category === "ALL" ? "true" : "false");
-    allBtn.onclick = () => { state.category = "ALL"; renderAll(); };
-    el.categories.appendChild(allBtn);
-    cats.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.className = "chip"; btn.textContent = cat;
-      btn.setAttribute("aria-pressed", state.category === cat ? "true" : "false");
-      btn.onclick = () => { state.category = cat; renderAll(); };
-      el.categories.appendChild(btn);
-    });
-  }
-  function getFilteredShops(){
-    const q = state.query.trim().toLowerCase();
-    let list = state.shops.filter(s => {
-      if(state      if(state.view === "offers" && !(s.offerTa || s.offerEn)) return false;
-      if(state.view === "favourites" && !state.favs.includes(s.id)) return false;
-      if(state.view === "trending" && !s.trending) return false;
-      if(state.category !== "ALL" && shopCat(s) !== state.category) return false;
-      if(state.filters.open && isOpenNow(s.hours) !== "open") return false;
-      if(state.filters.verified && !s.verified) return false;
-      if(state.filters.trending && !s.trending) return false;
-      if(state.filters.promoted && !s.promoted) return false;
-      if(state.filters.nearby && !state.gps) return false;
-      if(q){
-        const prodText = (s.products || []).map(p => `${p.name} ${p.price}`).join(" ").toLowerCase();
-        const hay = `${s.nameTa} ${s.nameEn} ${s.catTa} ${s.catEn} ${s.areaTa} ${s.areaEn} ${s.offerTa||""} ${s.offerEn||""} ${prodText}`.toLowerCase();
-        if(!hay.includes(q)) return false;
-      }
-      return true;
-    }).map(s => ({shop:s, dist:state.gps ? haversineKm(state.gps.lat,state.gps.lng,s.lat,s.lng) : null, rating:getAvgRating(s.id).avg}));
-    if(state.sort === "rating") list.sort((a,b)=>b.rating-a.rating);
-    else if(state.sort === "distance") list.sort((a,b)=>(a.dist??9999)-(b.dist??9999));
-    else if(state.sort === "name") list.sort((a,b)=>shopName(a.shop).localeCompare(shopName(b.shop)));
-    else list.sort((a,b)=>(b.shop.promoted?1:0)-(a.shop.promoted?1:0)||(b.shop.trending?1:0)-(a.shop.trending?1:0));
-    return list;
-  }
-  function renderPromos(){
-    const activePromos = state.promos.map(pr => ({pr, shop:state.shops.find(s=>s.id===pr.shopId)})).filter(x=>x.shop);
-    if(!activePromos.length){ el.promoStrip.innerHTML = ""; return; }
-    el.promoStrip.innerHTML = activePromos.slice(0,2).map(({pr,shop}) => `
-      <div class="promo-banner">
-        <div><div class="promo-title"><span class="promo-tag">PROMOTED</span>${esc(shopName(shop))}</div><div class="promo-sub">${esc(state.lang==="ta"?pr.noteTa:pr.noteEn)} • ${esc(pr.plan)}</div></div>
-        <button class="btn-sm" data-open-shop="${esc(shop.id)}">${esc(t("viewProfile"))}</button>
-      </div>
-    `).join("");
-    el.promoStrip.querySelectorAll("[data-open-shop]").forEach(btn => { btn.onclick = () => openShopProfile(btn.getAttribute("data-open-shop")); });
-  }
-  function renderMiniStrips(){
-    const trendShops = state.shops.filter(s => s.trending);
-    el.trendingStrip.innerHTML = trendShops.length ? `<div class="section-head" style="margin-top:4px"><h2>🔥 ${esc(t("trendingTitle"))}</h2><span class="count">${trendShops.length}</span></div><div class="mini-scroll">${trendShops.map(s=>`<button class="mini-card" data-open-shop="${esc(s.id)}"><strong>${esc(shopName(s))}</strong><span>${esc(shopArea(s))} • ★ ${getAvgRating(s.id).avg}</span></button>`).join("")}</div>` : "";
-    const recentShops = state.recent.map(id => state.shops.find(s=>s.id===id)).filter(Boolean);
-    el.recentStrip.innerHTML = recentShops.length ? `<div class="section-head" style="margin-top:10px"><h2>🕒 ${esc(t("recentTitle"))}</h2><span class="count">${recentShops.length}</span></div><div class="mini-scroll">${recentShops.slice(0,8).map(s=>`<button class="mini-card" data-open-shop="${esc(s.id)}"><strong>${esc(shopName(s))}</strong><span>${esc(shopCat(s))}</span></button>`).join("")}</div>` : "";
-    document.querySelectorAll(".mini-card[data-open-shop]").forEach(btn => { btn.onclick = () => openShopProfile(btn.getAttribute("data-open-shop")); });
-  }
-  function renderShops(){
-    const items = getFilteredShops();
-    el.shopCount.textContent = `${items.length} ${t("shopsSuffix")}`;
-    if(!items.length){ el.list.innerHTML = `<div class="empty"><strong>No matching shops</strong><span>Try clearing filters or search keywords.</span></div>`; return; }
-    el.list.innerHTML = items.map(({shop:s, dist, rating}) => {
-      const isFav = state.favs.includes(s.id), st = isOpenNow(s.hours);
-      const stLabel = st==="open"?t("openStatus"):st==="closed"?t("closedStatus"):t("unknownStatus");
-      const rInfo = getAvgRating(s.id), distText = dist!==null?` • 📍 ${dist.toFixed(1)} km`:"";
-      return `
-        <article class="shop-card ${s.promoted?"featured":""}">
-          <div class="card-head"><h3>${esc(shopName(s))}</h3><button class="fav-btn" aria-pressed="${isFav}" data-fav="${esc(s.id)}">${isFav?t("favSaved"):t("favAdd")}</button></div>
-          <div class="badges-row">
-            <span class="category-label">${esc(shopCat(s))}</span>
-            ${s.verified?`<span class="badge-verified">✓ ${esc(t("verified"))}</span>`:""}
-            ${s.trending?`<span class="badge-trend">🔥 ${esc(t("trending"))}</span>`:""}
-            <span class="rating-pill">★ ${rating} (${rInfo.count})</span>
-          </div>
-          <p class="shop-meta">📍 ${esc(shopArea(s))}${esc(distText)}</p>
-          <div class="status ${st}">${esc(stLabel)} • ${esc(s.hours||"")}</div>
-          ${(s.offerTa||s.offerEn)?`<div class="offer">％ ${esc(shopOffer(s))}</div>`:""}
-          <div class="actions">
-            <button class="action primary" data-profile="${esc(s.id)}">${esc(t("viewProfile"))}</button>
-            <a class="action gold" href="${esc(buildWhatsAppOrderUrl(s,(s.products||[]).slice(0,1).map(p=>p.name).join(", ")))}" target="_blank" rel="noopener">💬 ${esc(t("whatsappOrder"))}</a>
-            <a class="action" href="${esc(mapsUrl(s))}" target="_blank" rel="noopener">🗺️ ${esc(t("mapsNav"))}</a>
-            <a class="action" href="tel:${esc(s.phone)}">📞 ${esc(t("call"))}</a>
-          </div>
-        </article>`;
-    }).join("");
-    el.list.querySelectorAll("[data-fav]").forEach(btn => { btn.onclick = () => toggleFav(btn.getAttribute("data-fav")); });
-    el.list.querySelectorAll("[data-profile]").forEach(btn => { btn.onclick = () => openShopProfile(btn.getAttribute("data-profile")); });
-  }
-  function renderNotifyBadge(){
-    const unread = state.notifs.filter(n => !n.read).length;
-    el.notifyBadge.textContent = String(unread);
-    el.notifyBadge.style.display = unread ? "inline-flex" : "none";
-  }
-  function renderAll(){
-    applyLang(); renderCategories(); renderPromos(); renderMiniStrips(); renderShops(); renderNotifyBadge();
-    document.querySelectorAll(".nav-item").forEach(btn => btn.setAttribute("aria-pressed", btn.getAttribute("data-view")===state.view?"true":"false"));
-  }
-  function toggleFav(id){
-    state.favs = state.favs.includes(id) ? state.favs.filter(x=>x!==id) : [id,...state.favs];
-    safeWrite(STORAGE_KEYS.favs, state.favs); renderShops(); toast(state.favs.includes(id)?t("favSaved"):"Removed from Favourites");
-  }
-  function recordRecent(id){
-    state.recent = [id, ...state.recent.filter(x=>x!==id)].slice(0,10);
-    safeWrite(STORAGE_KEYS.recent, state.recent);
-  }
-  function openModal(title, subtitle, html){
-    el.modalTitle.textContent = title; el.modalSubtitle.textContent = subtitle || ""; el.modalBody.innerHTML = html;
-    el.modal.classList.add("show"); el.modalBackdrop.classList.add("show");
-  }
-  function closeModal(){ el.modal.classList.remove("show"); el.modalBackdrop.classList.remove("show"); }
-
-  function openShopProfile(id){
-    const shop = state.shops.find(s => s.id === id); if(!shop) return;
-    recordRecent(id); renderMiniStrips();
-    if(!state.cart[id]) state.cart[id] = {};
-    const revs = state.reviews[id] || [], rInfo = getAvgRating(id);
-    const drawBody = () => {
-      const prodsHtml = (shop.products||[]).map(p => {
-        const qty = state.cart[id][p.id] || 0;
-        return `<div class="product-row"><div><strong>${esc(p.name)}</strong><div style="font-size:12px;color:var(--muted)">₹${esc(p.price)} / ${esc(p.unit||"item")}</div></div><div class="qty-box"><button class="qty-btn" data-qty="${esc(p.id)}" data-d="-1">−</button><span style="min-width:20px;text-align:center;font-weight:800">${qty}</span><button class="qty-btn" data-qty="${esc(p.id)}" data-d="1">+</button></div></div>`;
-      }).join("") || `<p style="color:var(--muted)">No products listed yet.</p>`;
-      const lines = (shop.products||[]).filter(p=>(state.cart[id][p.id]||0)>0).map(p=>`${p.name} x${state.cart[id][p.id]} (₹${p.price*state.cart[id][p.id]})`);
-      const total = (shop.products||[]).reduce((sum,p)=>sum+p.price*(state.cart[id][p.id]||0),0);
-      const revsHtml = revs.length ? revs.map(r=>`<div class="review-item"><strong>${esc(r.author)}</strong> • <span style="color:var(--gold)">★ ${esc(r.rating)}</span><div style="font-size:13px;color:var(--muted);margin-top:3px">${esc(r.text)}</div></div>`).join("") : `<p style="color:var(--muted)">No reviews yet.</p>`;
-      el.modalBody.innerHTML = `
-        <div class="panel-box">
-          <div class="badges-row" style="margin-top:0"><span class="category-label">${esc(shopCat(shop))}</span>${shop.verified?`<span class="badge-verified">✓ Verified</span>`:""}<span class="rating-pill">★ ${rInfo.avg} (${rInfo.count} reviews)</span></div>
-          <p class="shop-meta">📍 ${esc(shopArea(shop))} • 🕒 ${esc(shop.hours)}</p>
-          ${(shop.offerTa||shop.offerEn)?`<div class="offer">％ ${esc(shopOffer(shop))}</div>`:""}
-          <div class="actions"><a class="action" href="${esc(mapsUrl(shop))}" target="_blank" rel="noopener">🗺️ Google Maps</a><a class="action" href="tel:${esc(shop.phone)}">📞 ${esc(shop.phone)}</a></div>
-        </div>
-        <div class="panel-box">
-          <h3 style="margin:0 0 8px">Products & Prices (WhatsApp Order)</h3>${prodsHtml}
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:800"><span>Estimated Total:</span><span>₹${total}</span></div>
-          <a class="action gold wide" style="margin-top:10px" target="_blank" rel="noopener" href="${esc(buildWhatsAppOrderUrl(shop,lines.join("\n")+(total?`\nTotal: ₹${total}`:"")))}">💬 Send WhatsApp Order</a>
-        </div>
-        <div class="panel-box">
-          <h3 style="margin:0 0 8px">Customer Reviews & Ratings</h3>${revsHtml}
-          <form id="revForm" style="margin-top:10px">
-            <div class="grid-2"><div class="field"><label>Your Name</label><input id="revAuthor" required placeholder="e.g. Suresh"></div><div class="field"><label>Rating</label><select id="revRating"><option value="5">5 ★</option><option value="4.5">4.5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option></select></div></div>
-            <div class="field"><label>Review</label><textarea id="revText" rows="2" required placeholder="Share your experience"></textarea></div>
-            <button class="action primary wide" type="submit">Submit Review</button>
-          </form>
-        </div>`;
-      el.modalBody.querySelectorAll("[data-qty]").forEach(btn => {
-        btn.onclick = () => { const pid=btn.getAttribute("data-qty"), d=Number(btn.getAttribute("data-d")); state.cart[id][pid]=Math.max(0,(state.cart[id][pid]||0)+d); drawBody(); };
-      });
-      document.getElementById("revForm").onsubmit = e => {
-        e.preventDefault();
-        state.reviews[id] = state.reviews[id] || [];
-        state.reviews[id].unshift({author:document.getElementById("revAuthor").value.trim()||"Customer", rating:Number(document.getElementById("revRating").value), text:document.getElementById("revText").value.trim()});
-        safeWrite(STORAGE_KEYS.reviews, state.reviews); toast("Review saved!"); renderShops(); drawBody();
-      };
-    };
-    openModal(shopName(shop), shopArea(shop), ""); drawBody();
-  }
-
-  function openOwnerDashboard(){
-    const first = state.shops[0];
-    openModal("Shop Owner Dashboard", "Update hours, offers & product prices", `
-      <div class="notice-warn">Local Demo Dashboard: Changes persist in browser localStorage only (no backend database).</div>
-      <div class="field"><label>Select Your Shop</label><select id="ownerShopSelect">${state.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.nameEn)} (${esc(s.nameTa)})</option>`).join("")}</select></div>
-      <div id="ownerEditor"></div>`);
-    const sel = document.getElementById("ownerShopSelect"), editor = document.getElementById("ownerEditor");
-    const draw = () => {
-      const shop = state.shops.find(s=>s.id===sel.value) || first, plist = shop.products || [];
-      editor.innerHTML = `
-        <div class="panel-box">
-          <div class="grid-2"><div class="field"><label>Hours</label><input id="ownHours" value="${esc(shop.hours||"")}"></div><div class="field"><label>Phone</label><input id="ownPhone" value="${esc(shop.phone||"")}"></div></div>
-          <div class="field"><label>Offer (Tamil)</label><input id="ownOfferTa" value="${esc(shop.offerTa||"")}"></div>
-          <div class="field"><label>Offer (English)</label><input id="ownOfferEn" value="${esc(shop.offerEn||"")}"></div>
-          <button class="action primary wide" id="ownSaveMeta">Save Shop Details</button>
-        </div>
-        <div class="panel-box">
-          <h3 style="margin:0 0 8px">Manage Products & Prices</h3>
-          ${plist.map(p=>`<div class="admin-shop-row"><div><strong>${esc(p.name)}</strong> — ₹${esc(p.price)} (${esc(p.unit||"pc")})</div><button class="btn-sm btn-danger" data-del-prod="${esc(p.id)}">Remove</button></div>`).join("")}
-          <div class="grid-2" style="margin-top:8px"><input id="newProdName" placeholder="Product name"><input id="newProdPrice" type="number" min="1" placeholder="Price (₹)"></div>
-          <button class="action gold wide" style="margin-top:8px" id="ownAddProd">+ Add Product</button>
-        </div>`;
-      document.getElementById("ownSaveMeta").onclick = () => {
-        shop.hours = document.getElementById("ownHours").value.trim() || shop.hours;
-        shop.phone = document.getElementById("ownPhone").value.trim() || shop.phone;
-        shop.offerTa = document.getElementById("ownOfferTa").value.trim();
-        shop.offerEn = document.getElementById("ownOfferEn").value.trim();
-        safeWrite(STORAGE_KEYS.shops, state.shops); renderAll(); toast("Owner changes saved!");
-      };
-      document.getElementById("ownAddProd").onclick = () => {
-        const name = document.getElementById("newProdName").value.trim(), price = Number(document.getElementById("newProdPrice").value);
-        if(!name || !price) return toast("Enter product name and price");
-        shop.products = shop.products || []; shop.products.push({id:"p_"+Date.now(), name, price, unit:"pc"});
-        safeWrite(STORAGE_KEYS.shops, state.shops); toast("Product added!"); draw();
-      };
-      editor.querySelectorAll("[data-del-prod]").forEach(b => {
-        b.onclick = () => { shop.products=(shop.products||[]).filter(p=>p.id!==b.getAttribute("data-del-prod")); safeWrite(STORAGE_KEYS.shops,state.shops); draw(); };
-      });
-    };
-    sel.onchange = draw; draw();
-  }
-
-  function openAdminPanel(){
-    if(!state.adminUnlocked){
-      openModal("Admin CRUD Panel", "Demo PIN protection (Not production security)", `
-        <div class="notice-warn">Demo PIN is <strong>2026</strong>. Client-side PIN only; not real production security.</div>
-        <div class="field"><label>Enter Demo Admin PIN</label><input id="pinInput" type="password" placeholder="2026"></div>
-        <button class="action primary wide" id="pinSubmit">Unlock Admin Panel</button>`);
-      document.getElementById("pinSubmit").onclick = () => {
-        if(document.getElementById("pinInput").value === DEMO_ADMIN_PIN){ state.adminUnlocked = true; openAdminPanel(); }
-        else toast("Invalid demo PIN");
-      };
-      return;
-    }
-    const drawAdmin = (editId = null) => {
-      const editing = state.shops.find(s=>s.id===editId) || null;
-      openModal("Admin CRUD Panel", `${state.shops.length} shops in localStorage`, `
-        <div class="panel-box">
-          <h3 style="margin:0 0 8px">${editing?"Edit Shop":"Add New Shop"}</h3>
-          <div class="grid-2">
-            <div class="field"><label>Name (Tamil)</label><input id="admNameTa" value="${esc(editing?.nameTa||"")}"></div>
-            <div class="field"><label>Name (English)</label><input id="admNameEn" value="${esc(editing?.nameEn||"")}"></div>
-            <div class="field"><label>Category (Tamil)</label><input id="admCatTa" value="${esc(editing?.catTa||"மளிகை")}"></div>
-            <div class="field"><label>Category (English)</label><input id="admCatEn" value="${esc(editing?.catEn||"Groceries")}"></div>
-            <div class="field"><label>Area (English)</label><input id="admAreaEn" value="${esc(editing?.areaEn||"Tiruppur")}"></div>
-            <div class="field"><label>Phone</label><input id="admPhone" value="${esc(editing?.phone||"9842200000")}"></div>
-          </div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:13px">
-            <label><input type="checkbox" id="admVer" ${editing?.verified?"checked":""}> Verified</label>
-            <label><input type="checkbox" id="admTrend" ${editing?.trending?"checked":""}> Trending</label>
-            <label><input type="checkbox" id="admPromo" ${editing?.promoted?"checked":""}> Promoted</label>
-          </div>
-          <button class="action gold wide" id="admSave">${editing?"Update Shop":"Add Shop"}</button>
-        </div>
-        <div class="panel-box">
-          <h3 style="margin:0 0 8px">All Shops (${state.shops.length})</h3>
-          ${state.shops.map(s=>`<div class="admin-shop-row"><div><strong>${esc(s.nameEn)}</strong> <span style="color:var(--muted);font-size:12px">(${esc(s.catEn)})</span></div><div style="display:flex;gap:6px"><button class="btn-sm" data-edit="${esc(s.id)}">Edit</button><button class="btn-sm btn-danger" data-del="${esc(s.id)}">Delete</button></div></div>`).join("")}
-        </div>`);
-      document.getElementById("admSave").onclick = () => {
-        const nameEn = document.getElementById("admNameEn").value.trim(), nameTa = document.getElementById("admNameTa").value.trim() || nameEn;
-        if(!nameEn) return toast("English shop name required");
-        const payload = {
-          id: editing?editing.id:"s_"+Date.now(), nameTa, nameEn,
-          catTa: document.getElementById("admCatTa").value.trim()||"மளிகை", catEn: document.getElementById("admCatEn").value.trim()||"Groceries",
-          areaTa: editing?.areaTa||document.getElementById("admAreaEn").value.trim(), areaEn: document.getElementById("admAreaEn").value.trim()||"Tiruppur",
-          phone: document.getElementById("admPhone").value.trim()||"9842200000", hours: editing?.hours||"08:00-21:00",
-          lat: editing?.lat??11.1085, lng: editing?.lng??77.3411, offerTa: editing?.offerTa||"", offerEn: editing?.offerEn||"",
-          products: editing?.products||[], verified: document.getElementById("admVer").checked, trending: document.getElementById("admTrend").checked, promoted: document.getElementById("admPromo").checked
-        };
-        state.shops = editing ? state.shops.map(s=>s.id===editing.id?payload:s) : [payload,...state.shops];
-        safeWrite(STORAGE_KEYS.shops, state.shops); renderAll(); toast(editing?"Shop updated!":"Shop added!"); drawAdmin(null);
-      };
-      el.modalBody.querySelectorAll("[data-edit]").forEach(b=>{ b.onclick=()=>drawAdmin(b.getAttribute("data-edit")); });
-      el.modalBody.querySelectorAll("[data-del]").forEach(b=>{ b.onclick=()=>{ state.shops=state.shops.filter(s=>s.id!==b.getAttribute("data-del")); safeWrite(STORAGE_KEYS.shops,state.shops); renderAll(); toast("Shop deleted"); drawAdmin(null); }; });
-    };
-    drawAdmin(null);
-  }
-
-  function openPromoModal(){
-    openModal("Paid Promotion Section", "Local boost preview (no payment gateway)", `
-      <div class="notice-warn">Demo Promotion Preview: No real payment gateway is connected.</div>
-      <div class="field"><label>Select Shop</label><select id="promoShop">${state.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.nameEn)}</option>`).join("")}</select></div>
-      <div class="field"><label>Placement Tier (Demo)</label><select id="promoPlan"><option value="Gold Spotlight (Demo)">Gold Spotlight (Demo)</option><option value="Top Banner (Demo)">Top Banner (Demo)</option></select></div>
-      <div class="field"><label>Promo Note</label><input id="promoNote" placeholder="Festive Tiruppur offer"></div>
-      <button class="action gold wide" id="savePromo">Activate Demo Promotion</button>`);
-    document.getElementById("savePromo").onclick = () => {
-      const shopId=document.getElementById("promoShop").value, plan=document.getElementById("promoPlan").value, note=document.getElementById("promoNote").value.trim()||"Featured Tiruppur shop";
-      state.promos.unshift({id:"pr_"+Date.now(),shopId,plan,noteTa:note,noteEn:note});
-      const sh = state.shops.find(s=>s.id===shopId); if(sh) sh.promoted = true;
-      safeWrite(STORAGE_KEYS.promos,state.promos); safeWrite(STORAGE_KEYS.shops,state.shops); renderAll(); closeModal(); toast("Demo promotion added!");
-    };
-  }
-
-  function openNotificationsModal(){
-    state.notifs = state.notifs.map(n=>({...n,read:true}));
-    safeWrite(STORAGE_KEYS.notifs,state.notifs); renderNotifyBadge();
-    openModal("Notifications", "Local app alerts (no push server)", state.notifs.map(n=>`<div class="review-item"><strong>${esc(state.lang==="ta"?n.titleTa:n.titleEn)}</strong><div style="font-size:12px;color:var(--muted)">${esc(n.time)}</div></div>`).join(""));
-  }
-
-  function detectGPS(){
-    if(!navigator.geolocation){ toast("GPS not supported on this device."); return; }
-    toast("Detecting GPS...");
-    navigator.geolocation.getCurrentPosition(
-      pos => { state.gps={lat:pos.coords.latitude,lng:pos.coords.longitude}; state.filters.nearby=true; document.querySelector('[data-filter="nearby"]').setAttribute("aria-pressed","true"); state.sort="distance"; el.sortSelect.value="distance"; renderShops(); toast("Nearby Tiruppur shops sorted!"); },
-      () => { toast("GPS permission denied or unavailable. App continues safely."); },
-      {enableHighAccuracy:false,timeout:8000,maximumAge:60000}
-    );
-  }
-
-  function setDrawer(open){
-    el.drawer.classList.toggle("show",open); el.backdrop.classList.toggle("show",open);
-    el.drawer.setAttribute("aria-hidden",String(!open)); el.menuOpen.setAttribute("aria-expanded",String(open));
-  }
-
-  document.getElementById("year").textContent = String(new Date().getFullYear());
-  el.menuOpen.onclick = () => setDrawer(true);
-  document.getElementById("menuClose").onclick = () => setDrawer(false);
-  el.backdrop.onclick = () => setDrawer(false);
-  document.getElementById("closeModal").onclick = closeModal;
-  el.modalBackdrop.onclick = closeModal;
-  el.search.oninput = () => { state.query=el.search.value; el.clearSearch.hidden=!state.query; renderShops(); };
-  el.clearSearch.onclick = () => { el.search.value=""; state.query=""; el.clearSearch.hidden=true; renderShops(); };
-  document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.onclick = () => { const k=btn.getAttribute("data-filter"); if(k==="nearby"&&!state.gps){detectGPS();return;} state.filters[k]=!state.filters[k]; btn.setAttribute("aria-pressed",String(state.filters[k])); renderShops(); };
-  });
-  el.sortSelect.onchange = () => { state.sort=el.sortSelect.value; renderShops(); };
-  document.querySelectorAll(".bottom-nav .nav-item").forEach(btn => {
-    btn.onclick = () => { const v=btn.getAttribute("data-view"); if(v==="owner"){openOwnerDashboard();return;} state.view=v; renderAll(); window.scrollTo({top:0,behavior:"smooth"}); };
-  });
-  document.getElementById("languageBtn").onclick = () => { state.lang=state.lang==="ta"?"en":"ta"; renderAll(); setDrawer(false); };
-  document.getElementById("themeBtn").onclick = () => { state.theme=state.theme==="dark"?"light":"dark"; applyTheme(); };
-  document.getElementById("gpsBtn").onclick = () => { setDrawer(false); detectGPS(); };
-  document.getElementById("ownerDrawerBtn").onclick = () => { setDrawer(false); openOwnerDashboard(); };
-  document.getElementById("openOwnerFromCard").onclick = openOwnerDashboard;
-  document.getElementById("adminDrawerBtn").onclick = () => { setDrawer(false); openAdminPanel(); };
-  document.getElementById("promoDrawerBtn").onclick = () => { setDrawer(false); openPromoModal(); };
-  document.getElementById("notifyDrawerBtn").onclick = () => { setDrawer(false); openNotificationsModal(); };
-  document.getElementById("notifyBtn").onclick = openNotificationsModal;
-  document.getElementById("shareAppBtn").onclick = async () => {
-    if(navigator.share){ try{ await navigator.share({title:"Namma Ooru Kadai",text:"Tiruppur local shop directory",url:location.href}); }catch(_){} }
-    else toast("Copy URL from address bar to share");
-  };
-  document.getElementById("resetSeedBtn").onclick = () => {
-    state.shops=SEED_SHOPS.slice(); safeWrite(STORAGE_KEYS.shops,state.shops); renderAll(); setDrawer(false); toast("Restored original 16 Tiruppur shops");
-  };
-
-  applyTheme();
-  renderAll();
-})();
-</script>
-</body>
-</html>

@@ -145,15 +145,95 @@ button{cursor:pointer}
   </div>  
 </nav>  
 <div class="toast" id="toast" role="status" aria-live="polite"></div>  <script src="app.js"></script>  </body>  
-</html>  
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}  
-/* Disable unwanted text selection */  
-body, body * {  
-  -webkit-user-select: none !important;  
-  user-select: none !important;  
-  -webkit-touch-callout: none !important;  
-}  /* Keep search input editable */
-input, textarea {
--webkit-user-select: text !important;
-user-select: text !important;
-}
+ <script>
+(function(){
+  "use strict";
+
+  const SHOPS = [
+    {id:"s1",nameTa:"ஸ்ரீ குமரன் டெக்ஸ்டைல்ஸ்",nameEn:"Sri Kumaran Textiles",catTa:"ஜவுளி & ஆடை",catEn:"Textiles",areaTa:"பல்லடம் ரோடு, திருப்பூர்",areaEn:"Palladam Road, Tiruppur",phone:"9842211001",hours:"09:00-21:30",offerTa:"₹1,500 மேல் வாங்கினால் 10% தள்ளுபடி",offerEn:"10% off above ₹1,500"},
+    {id:"s2",nameTa:"அண்ணாச்சி மளிகை & சூப்பர் மார்க்கெட்",nameEn:"Annachi Maligai & Super Market",catTa:"மளிகை",catEn:"Groceries",areaTa:"காங்கேயம் ரோடு, திருப்பூர்",areaEn:"Kangeyam Road, Tiruppur",phone:"9842211002",hours:"07:00-22:00",offerTa:"5kg அரிசிக்கு 1kg சர்க்கரை இலவசம்",offerEn:"1kg Sugar free on 5kg Rice"},
+    {id:"s3",nameTa:"கொங்கு நாடு மெஸ்",nameEn:"Kongu Nadu Mess",catTa:"உணவகம்",catEn:"Food",areaTa:"குமார் நகர், திருப்பூர்",areaEn:"Kumar Nagar, Tiruppur",phone:"9842211003",hours:"07:30-22:30",offerTa:"மதிய Meals Combo ₹120 மட்டும்",offerEn:"Lunch Meals Combo at ₹120"},
+    {id:"s4",nameTa:"திருப்பூர் மொபைல் வேர்ல்ட்",nameEn:"Tiruppur Mobile World",catTa:"மொபைல் & எலக்ட்ரானிக்ஸ்",catEn:"Mobile & Electronics",areaTa:"கோர்ட் ரோடு, திருப்பூர்",areaEn:"Court Road, Tiruppur",phone:"9842211004",hours:"09:30-21:00",offerTa:"Tempered Glass + Back Cover ₹199",offerEn:"Tempered Glass + Cover ₹199"},
+    {id:"s5",nameTa:"காவேரி மெடிக்கல்ஸ்",nameEn:"Cauvery Medicals",catTa:"மருந்தகம்",catEn:"Pharmacy",areaTa:"அவினாசி ரோடு, திருப்பூர்",areaEn:"Avinashi Road, Tiruppur",phone:"9842211005",hours:"00:00-23:59",offerTa:"Generic மருந்துகளுக்கு 15% சலுகை",offerEn:"15% savings on select generics"},
+    {id:"s6",nameTa:"பனியன் சிட்டி ஹோசியரி",nameEn:"Banian City Hosiery",catTa:"ஜவுளி & ஆடை",catEn:"Textiles",areaTa:"காலேஜ் ரோடு, திருப்பூர்",areaEn:"College Road, Tiruppur",phone:"9842211006",hours:"09:00-20:30",offerTa:"3 Men Polo Tees ₹799",offerEn:"3 Men Polo Tees for ₹799"},
+    {id:"s7",nameTa:"மல்லிகை பூ & பழக்கடை",nameEn:"Malligai Poo & Fruits",catTa:"பூ & பழம்",catEn:"Flowers & Fruits",areaTa:"பழைய பஸ் ஸ்டாண்ட், திருப்பூர்",areaEn:"Old Bus Stand, Tiruppur",phone:"9842211007",hours:"06:00-21:30",offerTa:"மாலை 6 மணிக்கு மேல் 10% ஆஃபர்",offerEn:"10% off after 6 PM"},
+    {id:"s8",nameTa:"ஸ்ரீ லக்ஷ்மி பேக்கரி & ஸ்வீட்ஸ்",nameEn:"Sri Lakshmi Bakery & Sweets",catTa:"பேக்கரி & ஸ்வீட்ஸ்",catEn:"Bakery & Sweets",areaTa:"தாராபுரம் ரோடு, திருப்பூர்",areaEn:"Dharapuram Road, Tiruppur",phone:"9842211008",hours:"07:30-22:00",offerTa:"1kg மைசூர் பாகு வாங்கினால் 100g இலவசம்",offerEn:"100g free on 1kg Mysore Pak"},
+    {id:"s9",nameTa:"நியூ பாரத் ஹார்ட்வேர்ஸ்",nameEn:"New Bharath Hardwares",catTa:"ஹார்ட்வேர் & எலக்ட்ரிக்கல்",catEn:"Hardware & Electrical",areaTa:"மங்கலம் ரோடு, திருப்பூர்",areaEn:"Mangalam Road, Tiruppur",phone:"9842211009",hours:"08:30-20:30",offerTa:"LED Bulbs 5 Pack ₹375",offerEn:"LED Bulbs 5-Pack at ₹375"},
+    {id:"s10",nameTa:"ராயல் ஆப்டிகல்ஸ்",nameEn:"Royal Opticals",catTa:"கண்ணாடி கடை",catEn:"Opticals",areaTa:"புஷ்பா தியேட்டர் ரோடு, திருப்பூர்",areaEn:"Pushpa Theatre Road, Tiruppur",phone:"9842211010",hours:"09:30-21:00",offerTa:"Free Eye Checkup + Blue Cut Lens ₹599",offerEn:"Free Eye Check + Blue Cut ₹599"},
+    {id:"s11",nameTa:"வெற்றி ஆட்டோ ஸ்பேர்ஸ்",nameEn:"Vetri Auto Spares",catTa:"ஆட்டோமொபைல்",catEn:"Automobile",areaTa:"பெருமாநல்லூர் ரோடு, திருப்பூர்",areaEn:"Perumanallur Road, Tiruppur",phone:"9842211011",hours:"08:30-20:00",offerTa:"Engine Oil Change Service ₹150",offerEn:"Engine Oil Service at ₹150"},
+    {id:"s12",nameTa:"சக்தி ஸ்டேஷனரி & ஜெராக்ஸ்",nameEn:"Sakthi Stationery & Xerox",catTa:"புத்தகம் & ஸ்டேஷனரி",catEn:"Stationery",areaTa:"ராயபுரம், திருப்பூர்",areaEn:"Rayapuram, Tiruppur",phone:"9842211012",hours:"08:00-21:30",offerTa:"A4 Ream வாங்கினால் Pen Pack இலவசம்",offerEn:"Free Pen Pack on A4 Ream"},
+    {id:"s13",nameTa:"தென்றல் சலூன் & ஸ்பா",nameEn:"Thendral Saloon & Spa",catTa:"பியூட்டி & சலூன்",catEn:"Salon & Beauty",areaTa:"செரங்காடு, திருப்பூர்",areaEn:"Serangadu, Tiruppur",phone:"9842211013",hours:"09:00-21:00",offerTa:"Haircut + Beard Trim ₹199",offerEn:"Haircut + Beard Trim ₹199"},
+    {id:"s14",nameTa:"கார்த்திக் பூஜை ஸ்டோர்ஸ்",nameEn:"Karthik Pooja Stores",catTa:"பூஜை & பரிசு",catEn:"Pooja & Gifts",areaTa:"தாராபுரம் மெயின், திருப்பூர்",areaEn:"Dharapuram Main, Tiruppur",phone:"9842211014",hours:"07:30-21:00",offerTa:"விளக்கு எண்ணெய் 2L combo 8% off",offerEn:"8% off Lamp Oil 2L combo"},
+    {id:"s15",nameTa:"பசுமை காய்கறி அங்காடி",nameEn:"Pasumai Vegetables",catTa:"காய்கறி",catEn:"Vegetables",areaTa:"உடுமலை ரோடு, திருப்பூர்",areaEn:"Udumalai Road, Tiruppur",phone:"9842211015",hours:"06:00-22:00",offerTa:"நாட்டு காய்கறி Combo ₹199",offerEn:"Country Veg Combo at ₹199"},
+    {id:"s16",nameTa:"எவர்சில்வர் & ஹோம் நீட்ஸ்",nameEn:"Eversilver & Home Needs",catTa:"வீட்டு உபயோகம்",catEn:"Home Needs",areaTa:"சோமனூர் ரோடு, திருப்பூர்",areaEn:"Somanur Road, Tiruppur",phone:"9842211016",hours:"09:00-21:00",offerTa:"Steel Dinner Set 15% off",offerEn:"15% off Steel Dinner Set"}
+  ];
+
+  let lang = localStorage.getItem("nok_lang") || "ta";
+  let favs = JSON.parse(localStorage.getItem("nok_favs") || "[]");
+  let view = "all", cat = "ALL", q = "";
+
+  const listEl = document.getElementById("list");
+  const countEl = document.getElementById("shopCount");
+  const catsEl = document.getElementById("categories");
+  const searchEl = document.getElementById("search");
+  const clearEl = document.getElementById("clearSearch");
+
+  function render(){
+    const cats = [...new Set(SHOPS.map(s => lang==="ta"?s.catTa:s.catEn))];
+    catsEl.innerHTML = `<button class="chip" aria-pressed="${cat==="ALL"}" data-cat="ALL">${lang==="ta"?"எல்லாம்":"All"}</button>` +
+      cats.map(c => `<button class="chip" aria-pressed="${cat===c}" data-cat="${c}">${c}</button>`).join("");
+    catsEl.querySelectorAll(".chip").forEach(b => b.onclick = () => { cat = b.dataset.cat; render(); });
+
+    const filtered = SHOPS.filter(s => {
+      if(view==="offers" && !s.offerEn && !s.offerTa) return false;
+      if(view==="favourites" && !favs.includes(s.id)) return false;
+      const cName = lang==="ta"?s.catTa:s.catEn;
+      if(cat!=="ALL" && cName!==cat) return false;
+      if(q){
+        const hay = `${s.nameTa} ${s.nameEn} ${s.areaTa} ${s.areaEn} ${cName}`.toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    countEl.textContent = `${filtered.length} ${lang==="ta"?"கடைகள்":"shops"}`;
+    listEl.innerHTML = filtered.map(s => {
+      const isFav = favs.includes(s.id);
+      return `<article class="shop-card">
+        <div class="card-head"><h3>${lang==="ta"?s.nameTa:s.nameEn}</h3>
+        <button class="fav-btn" aria-pressed="${isFav}" data-fav="${s.id}">${isFav?"★ Saved":"☆ Save"}</button></div>
+        <span class="category-label">${lang==="ta"?s.catTa:s.catEn}</span>
+        <p class="shop-meta">📍 ${lang==="ta"?s.areaTa:s.areaEn}</p>
+        ${(s.offerTa||s.offerEn)?`<div class="offer">％ ${lang==="ta"?s.offerTa:s.offerEn}</div>`:""}
+        <div class="actions">
+          <a class="action primary" href="tel:${s.phone}">📞 Call</a>
+          <a class="action" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(s.nameEn+" "+s.areaEn)}">🗺️ Maps</a>
+        </div>
+      </article>`;
+    }).join("");
+
+    listEl.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => {
+      const id = b.dataset.fav;
+      favs = favs.includes(id) ? favs.filter(x=>x!==id) : [...favs, id];
+      localStorage.setItem("nok_favs", JSON.stringify(favs));
+      render();
+    });
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  searchEl.oninput = () => { q = searchEl.value.trim().toLowerCase(); clearEl.hidden = !q; render(); };
+  clearEl.onclick = () => { searchEl.value=""; q=""; clearEl.hidden=true; render(); };
+  document.getElementById("languageBtn").onclick = () => { lang = lang==="ta"?"en":"ta"; localStorage.setItem("nok_lang",lang); render(); };
+  document.querySelectorAll(".bottom-nav .nav-item").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+
+  const drawer = document.getElementById("drawer"), backdrop = document.getElementById("backdrop");
+  document.getElementById("menuOpen").onclick = () => { drawer.classList.add("show"); backdrop.classList.add("show"); };
+  document.getElementById("menuClose").onclick = backdrop.onclick = () => { drawer.classList.remove("show"); backdrop.classList.remove("show"); };
+
+  render();
+})();
+      </script></body>
+</html>
+
+
+
